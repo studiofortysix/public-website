@@ -39,6 +39,7 @@
           </details>
 
           <div class="s46-case-links" aria-label="Related services">
+            {{ with .detail_url }}<a href="{{ . | relLangURL }}">{{ $case.detail_label }} <span aria-hidden="true">↗</span></a>{{ end }}
             {{ range .links }}
               <a href="{{ .url | relLangURL }}">{{ .label }}</a>
             {{ end }}

@@ -12,6 +12,13 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Send the production Netlify alias to the primary domain.
+[[redirects]]
+from = "https://studio46.netlify.app/*"
+to = "https://studio46.co.nz/:splat"
+status = 301
+force = true
+
 # Redirect /index.html to /
 [[redirects]]
 from = "/index.html"

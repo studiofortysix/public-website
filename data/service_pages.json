@@ -305,7 +305,7 @@
     ],
     "boundary": "Strategy defines the measurement approach. Tracking changes, dashboard development and integrations can follow as separate scoped work. Attribution will still have limits; unknown sources should remain visible rather than being assigned false precision.",
     "proof": "audit",
-    "proof_text": "In a completed independent audit, I separated website activity, accepted enquiries, customer confirmation and payments. The recommendations identified which answers required operational records rather than additional GA4 events.",
+    "proof_text": "For a specialist service business, I delivered a measurement model covering enquiries, registrations and payments. A new customer required completed paperwork and an initial payment. The model kept subsequent payments in a separate measure.",
     "faqs": [
       [
         "Do we need to replace our existing tools?",
@@ -328,7 +328,41 @@
     "related": [
       "ga4-gtm-audit",
       "dashboards-reporting"
-    ]
+    ],
+    "work_sample": {
+      "link": "See a worked measurement plan",
+      "title": "Example measurement plan for a property management business",
+      "note": "Illustrative definitions drawn from work matching landlord enquiries in HubSpot to signed agreements. I checked the first matches against the signed documents. Use the table as a starting point for agreeing definitions with your team.",
+      "table": {
+        "text_columns": true,
+        "columns": [
+          "Measure",
+          "Evidence and decision"
+        ],
+        "rows": [
+          [
+            "Service page visit",
+            "GA4 records a page view. Use it to see which services attract interest."
+          ],
+          [
+            "Form attempt",
+            "The website records a submit attempt. Compare attempts with accepted enquiries to spot possible form friction."
+          ],
+          [
+            "Accepted enquiry",
+            "The form returns success and the enquiry is recorded. Count each accepted submission once to measure demand."
+          ],
+          [
+            "Qualified enquiry",
+            "A team member records that the owner and property meet the agreed criteria. Compare channels on the quality of enquiries they bring."
+          ],
+          [
+            "Signed management agreement",
+            "Verify the agreement and signing date against the signed document, then match it to the original enquiry. Count each agreement once. Keep unmatched agreements visible when estimating cost per signed agreement."
+          ]
+        ]
+      }
+    }
   },
   {
     "slug": "agency-analytics-support",
@@ -405,7 +439,8 @@
     "related": [
       "conversion-tracking",
       "ga4-gtm-audit"
-    ]
+    ],
+    "additional_proof": "audit"
   },
   {
     "slug": "public-sector-analytics",
