@@ -1999,7 +1999,7 @@ html.dark .s46-button {
   width: 32%;
 }
 
-/* Homepage and services directory */
+/* The studio homepage and services overview. */
 @font-face {
   font-family: "Instrument Serif";
   src: url("/fonts/instrument-serif/InstrumentSerif-Regular.ttf") format("truetype");
@@ -2007,162 +2007,198 @@ html.dark .s46-button {
   font-weight: 400;
   font-display: swap;
 }
-
-.s46-editorial {
-  --s46-display: "Instrument Serif", Georgia, serif;
+.s46-folio {
+  --folio-display: "Instrument Serif", Georgia, serif;
+  --folio-gap: clamp(2.75rem, 7vw, 7rem);
+  --folio-space: clamp(3.75rem, 6vw, 6rem);
 }
-.s46-editorial h1,
-.s46-home-notes section h2,
-.s46-directory-note h2 {
-  font-family: var(--s46-display);
+.s46-folio h1,
+.s46-folio h2,
+.folio-feature h3,
+.folio-founder h3,
+.folio-extract blockquote {
+  font-family: var(--folio-display);
   font-weight: 400;
-  letter-spacing: -0.028em;
-  line-height: 1.02;
   text-wrap: balance;
+  letter-spacing: -0.027em;
+  line-height: 1.04;
 }
-.s46-editorial h1 {
-  font-size: clamp(3.6rem, 6.1vw, 5.8rem);
-}
-.s46-cover,
-.s46-home-notes,
-.s46-directory {
-  display: grid;
-  align-items: start;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-}
-.s46-cover {
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-  align-items: center;
-  padding-block: clamp(2.75rem, 6.5vw, 6rem);
-}
-.s46-cover-intro > p,
-.s46-directory-intro > p {
-  max-width: 48ch;
-  margin: 1.5rem 0;
-  font-size: clamp(1.08rem, 1.45vw, 1.27rem);
-  line-height: 1.55;
-}
-.s46-editorial-link,
-.s46-service-index li a,
-.s46-directory-list a {
+.s46-folio h1 { font-size: clamp(3.7rem, 6.9vw, 6rem); }
+.s46-folio h2 { font-size: clamp(2.8rem, 4.3vw, 4.2rem); }
+.s46-folio h3 { font-size: clamp(1.28rem, 2vw, 1.62rem); }
+.s46-folio p { max-width: 65ch; }
+.s46-folio h2 + p,
+.s46-folio h3 + p { margin-top: 0.85rem; }
+.s46-folio a:not(.s46-button) {
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
   text-decoration-color: var(--s46-muted);
+  text-underline-offset: 0.23em;
 }
-.s46-editorial-link {
+.s46-folio a:not(.s46-button):hover {
   color: var(--s46-red);
   text-decoration-color: currentColor;
-  font-weight: 550;
-}
-.s46-editorial a:hover {
-  color: var(--s46-red);
   text-decoration-thickness: 2px;
-  text-decoration-color: currentColor;
 }
-.s46-cover-photo {
-  margin: 0;
-}
-.s46-cover-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.s46-cover-photo figcaption {
-  margin-top: 0.55rem;
-  color: var(--s46-muted);
-  font-size: 0.83rem;
-  line-height: 1.45;
-}
-.s46-home-notes,
-.s46-directory {
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  border-top: 1px solid var(--s46-ink);
-}
-.s46-home-notes {
-  padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(4rem, 7vw, 6rem);
-}
-.s46-editorial .s46-editorial-label,
-.s46-service-index h2 {
-  margin: 0 0 1.1rem;
-  font: 600 1rem/1.45 var(--s46-font);
-  letter-spacing: 0;
-}
-.s46-home-notes section h2 {
-  font-size: clamp(2.75rem, 4.2vw, 4rem);
+.s46-folio .folio-caption {
   margin: 0 0 1rem;
+  font: 600 0.88rem/1.5 var(--s46-font);
+  letter-spacing: 0.015em;
 }
-.s46-home-notes section > p:not(.s46-editorial-label) {
-  max-width: 53ch;
-  font-size: 1.08rem;
+.folio-cover, .folio-spread, .folio-feature, .folio-directory, .folio-close,
+.folio-directory-intro {
+  display: grid;
+  align-items: start;
+  column-gap: var(--folio-gap);
 }
-.s46-service-index ul,
-.s46-directory-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.folio-cover {
+  grid-template-columns: 1fr 1.04fr;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.75rem);
+  padding-block: clamp(3rem, 6.5vw, 6rem) clamp(2rem, 4vw, 3.5rem);
 }
-.s46-service-index li a {
-  display: inline-block;
-  padding-block: 0.22rem;
-}
-.s46-service-index > .s46-editorial-link {
-  display: inline-block;
-  margin-top: 1rem;
-}
-.s46-directory-intro {
-  padding-block: clamp(2.75rem, 6.5vw, 5.5rem) clamp(1.75rem, 3.5vw, 3.25rem);
-}
-.s46-directory-intro p {
-  max-width: 55ch;
-  margin-bottom: 0;
-}
-.s46-directory {
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  padding-top: 0.4rem;
-}
-.s46-directory-list li {
-  padding-block: 1.15rem;
-  border-bottom: 1px solid var(--s46-line);
-}
-.s46-directory-list h2 {
-  font: 600 clamp(1.2rem, 2vw, 1.55rem)/1.35 var(--s46-font);
-  letter-spacing: -0.025em;
-  margin: 0 0 0.45rem;
-}
-.s46-directory-list p,
-.s46-directory-note p {
-  margin: 0;
-  max-width: 60ch;
+.folio-cover .folio-lead, .folio-directory-intro .folio-lead {
+  max-width: 47ch;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.1rem, 1.45vw, 1.28rem);
   line-height: 1.55;
 }
-.s46-directory-note {
-  padding-top: 1.2rem;
+.folio-cover figure { margin: 0; }
+.folio-cover img { display: block; width: 100%; height: auto; }
+.folio-cover figcaption, .s46-folio .folio-footnote {
+  font-size: 0.83rem;
+  color: var(--s46-muted);
+  line-height: 1.5;
+  margin: 0.65rem 0 0;
 }
-.s46-directory-note h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.15rem, 3.3vw, 3.25rem);
+.folio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
+  margin-top: 1.45rem;
 }
-.s46-directory-note p + p {
-  margin-top: 1rem;
+.folio-shortcuts {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-top: 1px solid var(--s46-line);
 }
-.s46-directory-contact {
-  margin: 2rem 0 clamp(3.5rem, 6vw, 5rem);
+.folio-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  font-weight: 550;
 }
+.folio-shortcuts span { color: var(--s46-red); }
+.folio-band {
+  background: var(--s46-dark);
+  color: var(--s46-on-dark);
+}
+.folio-feature {
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  padding-block: var(--folio-space);
+}
+.folio-band h2, .folio-band h3 { color: inherit; }
+.folio-band a:not(.s46-button) { text-decoration-color: #bfc3b9; }
+.folio-band a:not(.s46-button):hover { color: #ffb1a8; }
+.folio-band .folio-caption, .folio-band .folio-footnote { color: #c5ccc2; }
+.folio-feature h3 { font-size: clamp(2rem, 2.9vw, 2.7rem); }
+.folio-feature > div > p:not(.folio-caption) { max-width: 51ch; }
+.folio-feature aside { border-left: 1px solid #657066; padding-left: clamp(1.25rem, 3.2vw, 3rem); }
+.folio-feature .folio-footnote { margin-top: 1.4rem; }
+.folio-spread {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr);
+  padding-block: var(--folio-space);
+}
+.folio-spread h2 { margin-bottom: 1.25rem; }
+.folio-margin {
+  margin-top: 2.2rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--s46-red);
+  max-width: 34ch;
+  font-size: 0.9rem;
+}
+.folio-margin h3 { font: 600 1rem/1.45 var(--s46-font); letter-spacing: normal; }
+.folio-margin dl { margin-block: 0.7rem; }
+.folio-margin dt { font-weight: 600; }
+.folio-margin dd { margin: 0 0 0.5rem; }
+.folio-entries > * { border-top: 1px solid var(--s46-line); padding-block: 1.45rem; }
+.folio-entries > :first-child { border-color: var(--s46-ink); }
+.folio-entries ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+.folio-entries li + li { margin-top: 0.3rem; }
+.folio-entries > :last-child { padding-bottom: 0; }
+.folio-paper { background: var(--s46-soft); }
+.folio-index { margin: 0; }
+.folio-index > div {
+  border-top: 1px solid var(--s46-line);
+  padding-block: 0.9rem;
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  column-gap: 1.6rem;
+}
+.folio-index > div:first-child { border-color: var(--s46-ink); }
+.folio-index dt { font-weight: 600; }
+.folio-index dd { margin: 0; }
+.folio-method { list-style: decimal; padding-left: 1.25rem; }
+.folio-method li { margin-bottom: 1rem; padding-left: 0.2rem; }
+.folio-method li::marker { color: var(--s46-red); }
+.folio-method p { margin: 0; }
+.folio-founder { max-width: 47ch; align-self: center; }
+.folio-founder h3 { font-size: clamp(2.1rem, 3.4vw, 3.25rem); }
+.folio-close {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
+  border-top: 1px solid var(--s46-ink);
+}
+.folio-close p { margin-bottom: 0; }
+.folio-directory-intro {
+  grid-template-columns: 1.1fr 1fr;
+  padding-block: var(--folio-space) clamp(2.5rem, 4vw, 4rem);
+}
+.folio-directory-intro .folio-caption { grid-column: 1 / -1; }
+.folio-directory-intro h1 { grid-row: span 2; }
+.folio-directory-intro .folio-lead { margin-top: 0; }
+.folio-directory {
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.35fr);
+  padding-bottom: var(--folio-space);
+}
+.folio-directory nav {
+  position: sticky;
+  top: 6.5rem;
+  border-top: 1px solid var(--s46-ink);
+  padding-top: 0.8rem;
+}
+.folio-directory nav a { display: inline-block; padding-block: 0.33rem; }
+.folio-directory .folio-entries h2 {
+  font: 600 clamp(1.4rem, 2.35vw, 1.9rem)/1.25 var(--s46-font);
+  letter-spacing: -0.035em;
+}
+.folio-directory .folio-audience { color: var(--s46-muted); margin: 0; }
+.folio-extract blockquote { margin: 0 0 1.4rem; font-size: clamp(1.7rem, 2.5vw, 2.4rem); }
 @media (max-width: 760px) {
-  .s46-cover,
-  .s46-home-notes,
-  .s46-directory {
+  .s46-folio { --folio-space: 3rem; }
+  .folio-cover, .folio-spread, .folio-feature, .folio-directory, .folio-close,
+  .folio-directory-intro {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.7rem;
   }
-  .s46-cover {
-    padding-block: 2.5rem 2rem;
-  }
-  .s46-editorial h1 {
-    font-size: clamp(3.1rem, 12vw, 4.5rem);
-  }
-  .s46-directory-note {
-    padding: 0;
-  }
+  .s46-folio h1 { font-size: clamp(3.3rem, 12vw, 4.7rem); }
+  .s46-folio h2 { font-size: clamp(2.5rem, 9vw, 3.25rem); }
+  .folio-cover { padding-block: 2.4rem 1.25rem; }
+  .folio-shortcuts { flex-direction: column; gap: 0; padding-bottom: 0.5rem; }
+  .folio-shortcuts a { min-height: 2.75rem; justify-content: space-between; }
+  .folio-feature aside { border: 0; border-top: 1px solid #657066; padding: 1.5rem 0 0; }
+  .folio-margin { max-width: 50ch; }
+  .folio-index > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .folio-close { justify-items: start; }
+  .folio-directory-intro { gap: 0; }
+  .folio-directory-intro .folio-lead { margin-top: 1.1rem; }
+  .folio-directory-intro h1 { grid-row: auto; }
+  .folio-directory nav { position: static; }
+  .folio-directory nav a { min-height: 2.75rem; }
 }

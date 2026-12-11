@@ -1,42 +1,97 @@
 {{ define "main" }}
-<div class="s46-shell s46-editorial">
-  <header class="s46-cover">
-    {{ with .Params.banner }}
-      <div class="s46-cover-intro">
-        <h1>{{ .title }}</h1>
-        <p>{{ .content }}</p>
-        <a class="s46-editorial-link" href="{{ .button.link | relURL }}">{{ .button.label }}</a>
-      </div>
-      <figure class="s46-cover-photo">
-        {{ $image := resources.Get .image }}
-        {{ $small := $image.Resize "640x webp q80" }}
-        {{ $large := $image.Resize "1000x webp q82" }}
-        <img src="{{ $large.RelPermalink }}"
-             srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1000w"
-             sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1192px) 44vw, 490px"
-             width="{{ $large.Width }}" height="{{ $large.Height }}"
-             alt="{{ .image_alt }}" fetchpriority="high">
-        <figcaption>{{ .caption }}</figcaption>
-      </figure>
-    {{ end }}
+<div class="s46-folio">
+  <header class="s46-shell folio-cover">
+    <div>
+      <p class="folio-caption">Independent marketing measurement · NZ</p>
+      <h1>{{ .Params.banner.title }}</h1>
+      <p class="folio-lead">{{ .Params.banner.content }}</p>
+      <div class="folio-actions"><a class="s46-button" href="{{ .Params.banner.button.link | relURL }}">{{ .Params.banner.button.label }}</a><a href="{{ "services/" | relURL }}">Explore services</a></div>
+      <p class="folio-footnote">For organisations and agency teams who need a clearer answer.</p>
+    </div>
+    <figure>
+      {{ $portrait := resources.Get .Params.banner.image }}
+      {{ $small := $portrait.Resize "640x webp q80" }}
+      {{ $large := $portrait.Resize "1000x webp q82" }}
+      <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1000w"
+           sizes="(max-width: 760px) 100vw, (max-width: 1192px) 48vw, 560px"
+           width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .Params.banner.image_alt }}" fetchpriority="high">
+      <figcaption>Warrick Hunter, Auckland. Dashboard shown with illustrative data.</figcaption>
+    </figure>
   </header>
-
-  <div class="s46-home-notes">
-    <section aria-labelledby="home-case">
-      <p class="s46-editorial-label">From a GA4 audit</p>
-      <h2 id="home-case">When a customer pays twice</h2>
-      <p>A client wanted to know which campaigns brought in paying customers. GA4 could tell them when someone reached the registration confirmation page. The answer was in the paperwork and the first payment. A later instalment belonged to the same customer.</p>
-      <a class="s46-editorial-link" href="{{ "work/ga4-registration-audit/" | relURL }}">Read the registration audit</a>
-    </section>
-    <nav class="s46-service-index" aria-labelledby="home-services">
-      <h2 id="home-services">How I can help</h2>
-      <ul>
+  <nav class="s46-shell folio-shortcuts" aria-label="Jump to a measurement question">
+    {{ range .Params.features }}
+      <a href="#{{ .title | anchorize }}">{{ .title }} <span aria-hidden="true">↓</span></a>
+    {{ end }}
+  </nav>
+  <section class="folio-band">
+    <div class="s46-shell folio-feature">
+      <div>
+        <p class="folio-caption">Selected work · Independent analytics audit</p>
+        <h2>When a completion event was not a confirmed customer.</h2>
+        <p>A review of website journeys, tracking and business definitions established which measures needed operational evidence.</p>
+        <a href="{{ "work/ga4-registration-audit/" | relURL }}">Read the audit example</a>
+      </div>
+      <aside aria-label="More selected work">
+        <p class="folio-caption">Website reporting</p>
+        <h3>A shared report, with clearer definitions.</h3>
+        <p>Reporting for two professional regulators brought separate website views and an explanation of the key measures into one dashboard.</p>
+        <a href="{{ "work/#regulators" | relURL }}">Read the reporting example</a>
+        <p class="folio-footnote">Anonymised examples of completed work, with a clear distinction between what was delivered and what was recommended.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="s46-shell folio-spread" aria-labelledby="home-questions">
+    <div>
+      <h2 id="home-questions">What do you need to understand?</h2>
+      <p>The right starting point depends on the question, the quality of your data and what your team needs to decide.</p>
+      <aside class="folio-margin" aria-labelledby="evidence-title">
+        <h3 id="evidence-title">Follow the evidence</h3>
+        <dl>
+          <dt>Website activity</dt><dd>What someone viewed, clicked or attempted.</dd>
+          <dt>An accepted enquiry</dt><dd>A request your business actually received.</dd>
+          <dt>A confirmed customer</dt><dd>An outcome supported by your business records.</dd>
+        </dl>
+        <p>Different measures. Different decisions. A useful measurement system makes the relationship clear.</p>
+      </aside>
+    </div>
+    <div class="folio-entries">
+      {{ range .Params.features }}
+        <article id="{{ .title | anchorize }}">
+          <h3>{{ .title }}</h3><p>{{ .content }}</p>
+          <ul>{{ range .bulletpoints }}<li>{{ . }}</li>{{ end }}</ul>
+          <a href="{{ .button.link | relURL }}">{{ .button.label }}</a>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  <section class="folio-paper" aria-labelledby="home-services">
+    <div class="s46-shell folio-spread">
+      <div>
+        <p class="folio-caption">Ways I can help</p><h2 id="home-services">Specialist support. Clearly scoped.</h2>
+        <a href="{{ "services/" | relURL }}">How the services fit together</a>
+      </div>
+      <dl class="folio-index">
         {{ range site.Data.service_pages }}
-          <li><a href="{{ printf "%s/" .slug | relURL }}">{{ .name }}</a></li>
+          <div><dt><a href="{{ printf "%s/" .slug | relURL }}">{{ .name }}</a></dt><dd>{{ .lede }}</dd></div>
         {{ end }}
-      </ul>
-      <a class="s46-editorial-link" href="{{ "services/" | relURL }}">Compare services</a>
-    </nav>
-  </div>
+      </dl>
+    </div>
+  </section>
+  <section class="s46-shell folio-spread" aria-labelledby="how-i-work">
+    <div>
+      <p class="folio-caption">How I work</p><h2 id="how-i-work">A practical way to get a clearer answer.</h2>
+      <ol class="folio-method">
+        <li><strong>Agree the question</strong><p>We establish what you need to decide and which systems and journeys matter.</p></li>
+        <li><strong>Check the evidence</strong><p>I inspect, define or build the measurement within an agreed scope.</p></li>
+        <li><strong>Leave a usable result</strong><p>You receive the findings, implementation or reporting, with a clear explanation and handover.</p></li>
+      </ol>
+    </div>
+    <div class="folio-founder">
+      <h3>Work directly with Warrick.</h3>
+      <p>I bring a background in technical fault-finding and more than 15 years in digital marketing. You speak to the person doing the work, from the first brief through to the handover.</p>
+      <p>Based in Auckland. Working with teams across NZ.</p><a href="{{ "about/" | relURL }}">About Warrick</a>
+    </div>
+  </section>
+  <section class="s46-shell folio-close"><div><h2>Start with the question you need answered.</h2><p>Tell me what you are trying to understand, what is not working and which systems are involved.</p></div><a class="s46-button" href="{{ "contact/" | relURL }}">Discuss your project</a></section>
 </div>
 {{ end }}
