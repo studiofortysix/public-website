@@ -1,13 +1,15 @@
 {{ define "main" }}
-<div class="s46-site s46-shell">
-  <header class="s46-page-hero"><p class="s46-eyebrow">Start a conversation</p><h1>What needs<br>to be clearer?</h1><p class="s46-lede">Tell me about the decision, the reporting problem or the journey you need to measure.</p></header>
-  <div class="s46-contact-layout">
-    <div class="s46-prose">{{ .Content | replaceRE `^<p>[^<]*</p>\s*` "" | safeHTML }}</div>
-    <aside class="s46-contact-panel">
-      <p class="s46-eyebrow">Discuss your project</p><h2>Tell me a little about your project.</h2>
+<div class="s46-folio s46-shell">
+  <header class="folio-directory-intro">
+    <p class="folio-caption">Contact Studio 46</p><h1>{{ .Title }}</h1>
+    <div class="folio-lead">{{ .Summary }}</div>
+  </header>
+  <div class="folio-contact">
+    <section aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title">Tell me a little about your project.</h2>
       {{ partial "enquiry-form.html" . }}
-      <p class="s46-small">Prefer email? <a href="mailto:warrick@studio46.co.nz">warrick@studio46.co.nz</a></p>
-    </aside>
+    </section>
+    <div class="folio-prose">{{ .ContentWithoutSummary }}</div>
   </div>
 </div>
 {{ end }}

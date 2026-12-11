@@ -1,6 +1,12 @@
 {{ define "main" }}
-<div class="s46-site s46-shell">
-  <header class="s46-page-hero"><p class="s46-eyebrow">Studio 46</p><h1>{{ .Title }}</h1></header>
-  <div class="s46-prose s46-reading">{{ .Content }}</div>
+<div class="s46-folio s46-shell">
+  <header class="folio-story-head">
+    {{ if .Params.case_study }}<p class="folio-caption"><a href="{{ "work/" | relURL }}">Selected work</a> / GA4 audit</p>{{ end }}
+    <h1 id="{{ .Title | anchorize }}">{{ .Title }}</h1>
+  </header>
+  <div class="folio-reading-grid">
+    {{ partial "folio-contents.html" . }}
+    <article class="folio-prose">{{ .Content }}</article>
+  </div>
 </div>
 {{ end }}

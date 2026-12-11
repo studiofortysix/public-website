@@ -5,8 +5,8 @@ og_image: "/images/og-image-v2.png"
 banner:
   title: "Make better decisions with data you can trust."
   content: "Connect marketing activity to enquiries, customers and the decisions that matter. Work directly with Warrick Hunter on analytics, tracking and reporting that makes sense."
-  image: "/images/banner-analytics-v2.png"
-  image_alt: "Analytics specialist reviewing GA4 dashboards at a desk"
+  image: "images/warrick-hunter-portrait.jpg"
+  image_alt: "Portrait of Warrick Hunter, Studio 46."
   button:
     enable: true
     label: "Discuss your project"

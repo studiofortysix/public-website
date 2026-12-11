@@ -10,6 +10,8 @@ outputs: ["HTML"]
 
 Tell me about the decision, the reporting problem or the journey you need to measure.
 
+<!--more-->
+
 ## A useful first brief.
 
 You do not need to diagnose the technical problem before getting in touch. A short explanation of what looks wrong, what you need to understand and which systems are involved is a useful starting point.

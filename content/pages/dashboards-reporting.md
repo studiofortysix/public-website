@@ -5,6 +5,10 @@ meta_description: "Marketing dashboards and reporting in Looker Studio, Google S
 og_image: "/images/og-image-v2.png"
 url: "/dashboards-reporting/"
 service_page: true
+feature_photo:
+  src: "images/warrick-dashboard.jpg"
+  alt: "Warrick Hunter beside a Studio 46 marketing dashboard."
+  caption: "A Studio 46 demonstration dashboard, using illustrative figures."
 draft: false
 layout: "service"
 ---

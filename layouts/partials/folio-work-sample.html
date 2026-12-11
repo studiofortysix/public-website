@@ -1,0 +1,21 @@
+<figure class="s46-work-sample folio-sample" id="service-sample">
+  <figcaption>
+    <h2 id="service-sample-title">{{ .title }}</h2>
+    <p id="service-sample-note">{{ .note }}</p>
+  </figcaption>
+  {{ with .findings }}
+    <dl>
+      {{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
+    </dl>
+  {{ end }}
+  {{ with .table }}
+    <table{{ if .text_columns }} class="s46-prose-table"{{ end }} aria-labelledby="service-sample-title" aria-describedby="service-sample-note">
+      <thead><tr>{{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
+      <tbody>
+        {{ range .rows }}
+          <tr>{{ range $index, $value := . }}{{ if $index }}<td>{{ $value }}</td>{{ else }}<th scope="row">{{ $value }}</th>{{ end }}{{ end }}</tr>
+        {{ end }}
+      </tbody>
+    </table>
+  {{ end }}
+</figure>
