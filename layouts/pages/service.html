@@ -51,7 +51,15 @@
         <div class="s46-section-heading"><p class="s46-eyebrow">Anonymised work example</p><h2 id="proof-heading">An example from practice.</h2></div>
         <div>
           <p>{{ .proof_text }}</p>
-          <a class="s46-text-link" href="{{ printf "/work/#%s" .proof | relURL }}">Read the example and its scope <span aria-hidden="true">↗</span></a>
+          <div class="s46-case-links">
+            {{ $examples := slice .proof }}
+            {{ with .additional_proof }}{{ $examples = $examples | append . }}{{ end }}
+            {{ range $examples }}
+              {{ with index (where site.Data.work_examples.cases "id" .) 0 }}
+                <a class="s46-text-link" href="{{ (.detail_url | default (printf "/work/#%s" .id)) | relURL }}">{{ .detail_label | default .title }} <span aria-hidden="true">↗</span></a>
+              {{ end }}
+            {{ end }}
+          </div>
           {{ with .work_sample }}
             <figure class="s46-work-sample" id="service-sample">
               <figcaption>
@@ -64,7 +72,7 @@
                 </dl>
               {{ end }}
               {{ with .table }}
-                <table aria-labelledby="service-sample-title" aria-describedby="service-sample-note">
+                <table{{ if .text_columns }} class="s46-prose-table"{{ end }} aria-labelledby="service-sample-title" aria-describedby="service-sample-note">
                   <thead><tr>{{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
                   <tbody>
                     {{ range .rows }}

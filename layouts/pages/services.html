@@ -3,8 +3,24 @@
     <header class="s46-page-hero">
       <p class="s46-eyebrow">Measurement services · New Zealand</p>
       <h1>{{ .Title }}</h1>
-      <p class="s46-lede">I audit Google Analytics (GA4), fix conversion tracking and build reports that connect marketing activity to enquiries and customers. I’m based in Auckland and work with organisations and agencies across New Zealand.</p>
+      <p class="s46-lede">I’m Warrick Hunter, an independent Google Analytics consultant in Auckland. I help NZ businesses work out which marketing brings in enquiries and customers, and support agencies when a client’s tracking needs specialist attention.</p>
+      <div class="s46-actions">
+        <a class="s46-button" href="{{ "/contact/" | relURL }}">Discuss a tracking problem <span aria-hidden="true">↗</span></a>
+        <a class="s46-text-link" href="{{ "/agency-analytics-support/" | relURL }}">Get support for an agency client <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
+
+    <section class="s46-section s46-proof" aria-labelledby="services-audit-example">
+      <div class="s46-section-heading"><p class="s46-eyebrow">From a GA4 audit</p><h2 id="services-audit-example">Which registrations became paying customers?</h2></div>
+      <div>
+        <p>A client could see registration completions in GA4. To work out which campaigns won customers, we needed the registration record and the first payment. An instalment from an existing customer could otherwise look like another acquisition.</p>
+        <p>I delivered the audit, a measurement plan for the developer and example campaign reports showing how to count each outcome.</p>
+        <div class="s46-case-links">
+          <a class="s46-text-link" href="{{ "/work/ga4-registration-audit/" | relURL }}">Read the audit case study <span aria-hidden="true">↗</span></a>
+          <a class="s46-text-link" href="{{ "/contact/" | relURL }}">Ask about a similar project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
 
     <div class="s46-service-grid">
       {{ range $index, $service := site.Data.service_pages }}

@@ -835,7 +835,7 @@ summary {
   text-align: left;
   overflow-wrap: anywhere;
 }
-.s46-work-sample :is(th, td):not(:first-child) {
+.s46-work-sample table:not(.s46-prose-table) :is(th, td):not(:first-child) {
   text-align: right;
 }
 .s46-faq {
@@ -1988,4 +1988,13 @@ html.dark .s46-button {
   background: #c92b22;
   border-color: #c92b22;
   color: #fff;
+}
+
+.s46-work-sample .s46-prose-table :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+}
+
+.s46-work-sample .s46-prose-table th:first-child {
+  width: 32%;
 }

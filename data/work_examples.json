@@ -4,15 +4,15 @@
     {
       "id": "audit",
       "category": "Specialist service business",
-      "title": "A completion event was not a confirmed customer.",
-      "completed": "Completed: independent review, findings report and supporting evidence.",
-      "limitation": "Further repairs were recommendations.",
+      "title": "Which registrations became new customers?",
+      "completed": "I delivered the audit, measurement model, developer notes and dashboard examples.",
+      "limitation": "The dashboard examples used illustrative figures. Implementation was scoped separately.",
       "question": "Could website reporting reliably explain enquiries, customer registrations and payments?",
       "role": "I reviewed the analytics and tracking configuration, compared website journeys with the business definitions, and tested selected behaviour in a controlled copy of the website.",
       "delivery_heading": "What I found and delivered",
-      "delivery": "Some events described website activity rather than a dependable count of confirmed customers. The written audit distinguished accepted enquiries, customer confirmation and different payment categories. It set out the evidence, limitations and repairs to prioritise.",
+      "delivery": "I documented what counted as an accepted enquiry, a completed registration, a new customer and an online payment. The measurement model set out the trigger and source for each. The dashboard examples showed how a marketing team could use those definitions to compare campaigns.",
       "context_heading": "Why the distinction mattered",
-      "context": "A browser event alone could not establish every business outcome. The recommendations identified where operational records were needed and where tracking could be improved. The audit did not establish a revenue increase or a completed implementation.",
+      "context": "A later instalment could be a genuine payment from an existing customer. Counting payments as acquisitions would give marketing credit for the same customer twice.",
       "links": [
         {
           "label": "Explore independent analytics audits ↗",
@@ -22,7 +22,9 @@
           "label": "Explore measurement strategy ↗",
           "url": "/measurement-strategy/"
         }
-      ]
+      ],
+      "detail_url": "/work/ga4-registration-audit/",
+      "detail_label": "Read the registration and payment audit"
     },
     {
       "id": "regulators",
