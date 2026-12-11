@@ -8,15 +8,7 @@
       <div class="folio-actions"><a class="s46-button" href="{{ .Params.banner.button.link | relURL }}">{{ .Params.banner.button.label }}</a><a href="{{ "services/" | relURL }}">Explore services</a></div>
       <p class="folio-footnote">For organisations and agency teams who need a clearer answer.</p>
     </div>
-    <figure>
-      {{ $portrait := resources.Get .Params.banner.image }}
-      {{ $small := $portrait.Resize "480x webp q82" }}
-      {{ $large := $portrait.Resize "960x webp q84" }}
-      <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
-           sizes="(max-width: 488px) calc(100vw - 40px), (max-width: 760px) 448px, (max-width: 1000px) 46vw, 448px"
-           width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .Params.banner.image_alt }}" fetchpriority="high">
-      <figcaption>Warrick Hunter, Auckland.</figcaption>
-    </figure>
+    {{ partial "folio-photo.html" (dict "src" .Params.banner.image "alt" .Params.banner.image_alt "caption" "Warrick Hunter, Auckland.") }}
   </header>
   <nav class="s46-shell folio-shortcuts" aria-label="Jump to a measurement question">
     {{ range .Params.features }}

@@ -1,0 +1,6 @@
+{{ if findRE "<li>" .TableOfContents }}
+  <aside class="folio-contents" aria-label="Page sections">
+    <p class="folio-caption">On this page</p>
+    {{ .TableOfContents }}
+  </aside>
+{{ end }}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="s46-folio s46-shell">
+  <header class="folio-story-head"><h1>{{ .Title }}</h1></header>
+  <div class="folio-archive">
+    {{ $paginator := .Paginate .RegularPages }}
+    {{ with $paginator.Pages }}
+      <ul class="folio-entries">{{ range . }}<li><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>{{ end }}</ul>
+      {{ partial "components/pagination.html" $ }}
+    {{ else }}
+      <p>For practical examples of analytics and measurement, <a href="{{ "work/" | relURL }}">browse selected work</a>.</p>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ $photo := resources.Get .src }}
+{{ $small := $photo.Resize "480x webp q82" }}
+{{ $large := $photo.Resize "960x webp q84" }}
+<figure>
+  <img src="{{ $large.RelPermalink }}"
+       srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+       sizes="(max-width: 488px) calc(100vw - 40px), (max-width: 760px) 448px, (max-width: 1000px) 46vw, 448px"
+       width="{{ $large.Width }}" height="{{ $large.Height }}"
+       alt="{{ .alt }}" fetchpriority="high">
+  <figcaption>{{ .caption }}</figcaption>
+</figure>

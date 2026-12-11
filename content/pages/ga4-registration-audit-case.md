@@ -4,6 +4,7 @@ seo_title: "GA4 Audit Case Study: Registrations and New Customers"
 meta_description: "How an Auckland GA4 consultant traced a registration event to the underlying records and defined which enquiries, customers and payments a business could count."
 og_image: "/images/og-image-v2.png"
 url: "/work/ga4-registration-audit/"
+case_study: true
 draft: false
 ---
 

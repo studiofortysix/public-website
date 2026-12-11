@@ -1,60 +1,36 @@
 {{ define "main" }}
-  <section class="s46-shell s46-page-hero">
-    <p class="s46-eyebrow">Selected work</p>
-    <h1>{{ .Title }}</h1>
-    <p class="s46-lede">{{ site.Data.work_examples.intro }}</p>
-  </section>
-
-  <section class="s46-shell s46-cases" aria-label="Selected work examples">
-    {{ range $index, $case := site.Data.work_examples.cases }}
-      <article class="s46-case" id="{{ .id }}" aria-labelledby="case-{{ .id }}-title">
-        <div class="s46-case-heading">
-          <p class="s46-eyebrow"><span aria-hidden="true">{{ printf "%02d" (add $index 1) }} / </span>{{ .category }}</p>
-          <h2 id="case-{{ .id }}-title">{{ .title }}</h2>
-          <div class="s46-case-status">
-            <p><strong>{{ .completed }}</strong></p>
-            <p>{{ .limitation }}</p>
-          </div>
-        </div>
-
-        <div class="s46-case-body">
-          <dl class="s46-case-facts">
-            <div>
-              <dt>The question</dt>
-              <dd>{{ .question }}</dd>
-            </div>
-            <div>
-              <dt>My role</dt>
-              <dd>{{ .role }}</dd>
-            </div>
+<div class="s46-folio">
+  <header class="s46-shell folio-directory-intro">
+    <p class="folio-caption">Selected work</p><h1>{{ .Title }}</h1>
+    <p class="folio-lead">{{ site.Data.work_examples.intro }}</p>
+  </header>
+  {{ range $index, $case := site.Data.work_examples.cases }}
+    <article id="{{ .id }}" class="{{ if eq $index 0 }}folio-band{{ end }}" aria-labelledby="case-{{ .id }}-title">
+      <div class="s46-shell folio-project{{ if gt $index 0 }} folio-ruled{{ end }}">
+        <header>
+          <p class="folio-caption">{{ .category }}</p><h2 id="case-{{ .id }}-title">{{ .title }}</h2>
+          <p>{{ .completed }}</p><p class="folio-project-note">{{ .limitation }}</p>
+          {{ with .detail_url }}<a href="{{ . | relURL }}">{{ $case.detail_label }}</a>{{ end }}
+        </header>
+        <div>
+          <dl class="folio-project-facts">
+            <dt>The question</dt><dd>{{ .question }}</dd>
+            <dt>My role</dt><dd>{{ .role }}</dd>
           </dl>
-
-          <details class="s46-case-details">
+          <details class="folio-project-details">
             <summary>{{ .delivery_heading }}</summary>
-            <div class="s46-case-detail-content">
-              <p>{{ .delivery }}</p>
-              <h3>{{ .context_heading }}</h3>
-              <p>{{ .context }}</p>
-            </div>
+            <p>{{ .delivery }}</p><h3>{{ .context_heading }}</h3><p>{{ .context }}</p>
           </details>
-
-          <div class="s46-case-links" aria-label="Related services">
-            {{ with .detail_url }}<a href="{{ . | relLangURL }}">{{ $case.detail_label }} <span aria-hidden="true">↗</span></a>{{ end }}
-            {{ range .links }}
-              <a href="{{ .url | relLangURL }}">{{ .label }}</a>
-            {{ end }}
-          </div>
+          <div class="folio-links">{{ range .links }}<a href="{{ .url | relURL }}">{{ strings.TrimSuffix " ↗" .label }}</a>{{ end }}</div>
         </div>
-      </article>
-    {{ end }}
-  </section>
-
-  <section class="s46-shell s46-cta" aria-labelledby="work-contact-title">
-    <div>
-      <p class="s46-eyebrow">Work together</p>
-      <h2 id="work-contact-title">{{ site.Data.work_examples.cta.title }}</h2>
-      <p>{{ site.Data.work_examples.cta.description }}</p>
-    </div>
-    <a class="btn btn-primary" href="{{ "/contact/" | relLangURL }}">{{ site.Data.work_examples.cta.label }}</a>
-  </section>
+      </div>
+    </article>
+  {{ end }}
+  {{ with site.Data.work_examples.cta }}
+    <section class="s46-shell folio-close" aria-labelledby="work-contact-title">
+      <div><h2 id="work-contact-title">{{ .title }}</h2><p>{{ .description }}</p></div>
+      <a class="s46-button" href="{{ "contact/" | relURL }}">{{ .label }}</a>
+    </section>
+  {{ end }}
+</div>
 {{ end }}

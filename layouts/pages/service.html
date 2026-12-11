@@ -1,109 +1,88 @@
 {{ define "main" }}
   {{ $page := . }}
-  {{ $slug := .File.ContentBaseName }}
-  {{ $service := index (where site.Data.service_pages "slug" $slug) 0 }}
+  {{ $service := index (where site.Data.service_pages "slug" .File.ContentBaseName) 0 }}
   {{ with $service }}
-    <div class="s46-shell">
-      <nav class="s46-breadcrumb" aria-label="Breadcrumb"><a href="{{ "/services/" | relURL }}">Services</a><span aria-hidden="true"> / </span><span>{{ .name }}</span></nav>
-      <div class="s46-service-layout">
-        <header class="s46-page-hero">
-          <p class="s46-eyebrow">{{ .name }} · New Zealand</p>
-          <h1>{{ $page.Title }}</h1>
-          <p class="s46-lede">{{ .lede }}</p>
-          <p>{{ .intro }}</p>
-          <div class="s46-actions">
-            <a class="s46-button" href="{{ "/contact/" | relURL }}">{{ .cta }} <span aria-hidden="true">↗</span></a>
-            {{ with .work_sample }}<a class="s46-text-link" href="#service-sample">{{ .link }} <span aria-hidden="true">↓</span></a>{{ end }}
+    <div class="s46-folio">
+      <div class="s46-shell">
+        <nav class="folio-breadcrumb" aria-label="Breadcrumb"><a href="{{ "services/" | relURL }}">Services</a> / {{ .name }}</nav>
+        <header class="folio-cover folio-service-cover">
+          <div>
+            <h1>{{ $page.Title }}</h1>
+            <p class="folio-lead">{{ .lede }}</p>
+            <p>{{ .intro }}</p>
+            <div class="folio-actions">
+              <a class="s46-button" href="{{ "contact/" | relURL }}">{{ .cta }}</a>
+              {{ with .work_sample }}<a href="#service-sample">{{ .link }}</a>{{ end }}
+            </div>
           </div>
+          {{ with $page.Params.feature_photo }}
+            {{ partial "folio-photo.html" . }}
+          {{ else }}
+            <aside class="folio-service-note" aria-labelledby="service-fit-heading">
+              <h2 id="service-fit-heading">Does this sound familiar?</h2>
+              <ul>{{ range .signals }}<li>{{ . }}</li>{{ end }}</ul>
+            </aside>
+          {{ end }}
         </header>
-        <aside class="s46-fit" aria-labelledby="service-fit-heading">
-          <p class="s46-eyebrow">A useful starting point when</p>
-          <h2 id="service-fit-heading">Does this sound familiar?</h2>
-          <ul>{{ range .signals }}<li>{{ . }}</li>{{ end }}</ul>
-        </aside>
       </div>
-
-      <section class="s46-section" aria-labelledby="deliverables-heading">
-        <div class="s46-section-heading">
-          <p class="s46-eyebrow">Scope &amp; deliverables</p>
-          <h2 id="deliverables-heading">What you receive.</h2>
-          <p>{{ .audience }}</p>
-        </div>
-        <ul class="s46-deliverables">
-          {{ range .deliverables }}<li><h3>{{ index . 0 }}</h3><p>{{ index . 1 }}</p></li>{{ end }}
-        </ul>
-        <p class="s46-scope-note">{{ .boundary }}</p>
-      </section>
-
-      <section class="s46-section" aria-labelledby="value-heading">
-        <div class="s46-section-heading"><p class="s46-eyebrow">Why it matters</p><h2 id="value-heading">{{ .value_heading }}</h2></div>
-        <p class="s46-lede">{{ .value }}</p>
-      </section>
-
-      <section class="s46-section" aria-labelledby="process-heading">
-        <div class="s46-section-heading"><p class="s46-eyebrow">Working together</p><h2 id="process-heading">How the work proceeds.</h2></div>
-        <ol class="s46-steps">
-          {{ range .process }}<li><h3>{{ index . 0 }}</h3><p>{{ index . 1 }}</p></li>{{ end }}
-        </ol>
-      </section>
-
-      <section class="s46-section s46-proof" aria-labelledby="proof-heading">
-        <div class="s46-section-heading"><p class="s46-eyebrow">Anonymised work example</p><h2 id="proof-heading">An example from practice.</h2></div>
+      {{ with .work_sample }}
+        <div class="folio-paper"><div class="s46-shell">{{ partial "folio-work-sample.html" . }}</div></div>
+      {{ end }}
+      <section class="s46-shell folio-spread folio-ruled" aria-labelledby="deliverables-heading">
         <div>
-          <p>{{ .proof_text }}</p>
-          <div class="s46-case-links">
-            {{ $examples := slice .proof }}
-            {{ with .additional_proof }}{{ $examples = $examples | append . }}{{ end }}
-            {{ range $examples }}
-              {{ with index (where site.Data.work_examples.cases "id" .) 0 }}
-                <a class="s46-text-link" href="{{ (.detail_url | default (printf "/work/#%s" .id)) | relURL }}">{{ .detail_label | default .title }} <span aria-hidden="true">↗</span></a>
-              {{ end }}
-            {{ end }}
-          </div>
-          {{ with .work_sample }}
-            <figure class="s46-work-sample" id="service-sample">
-              <figcaption>
-                <h3 id="service-sample-title">{{ .title }}</h3>
-                <p id="service-sample-note">{{ .note }}</p>
-              </figcaption>
-              {{ with .findings }}
-                <dl>
-                  {{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
-                </dl>
-              {{ end }}
-              {{ with .table }}
-                <table{{ if .text_columns }} class="s46-prose-table"{{ end }} aria-labelledby="service-sample-title" aria-describedby="service-sample-note">
-                  <thead><tr>{{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}</tr></thead>
-                  <tbody>
-                    {{ range .rows }}
-                      <tr>{{ range $index, $value := . }}{{ if $index }}<td>{{ $value }}</td>{{ else }}<th scope="row">{{ $value }}</th>{{ end }}{{ end }}</tr>
-                    {{ end }}
-                  </tbody>
-                </table>
-              {{ end }}
-            </figure>
+          <h2 id="deliverables-heading">What you receive.</h2><p>{{ .audience }}</p>
+          {{ if $page.Params.feature_photo }}
+            <aside class="folio-margin" aria-labelledby="service-fit-heading"><h3 id="service-fit-heading">Does this sound familiar?</h3><ul class="folio-bullets">{{ range .signals }}<li>{{ . }}</li>{{ end }}</ul></aside>
           {{ end }}
         </div>
+        <div>
+          <dl class="folio-index">{{ range .deliverables }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+          <p class="folio-boundary">{{ .boundary }}</p>
+        </div>
       </section>
-
-      <section class="s46-section" aria-labelledby="questions-heading">
-        <div class="s46-section-heading"><p class="s46-eyebrow">Useful questions</p><h2 id="questions-heading">Before we start.</h2></div>
+      <section class="folio-band" aria-labelledby="proof-heading">
+        <div class="s46-shell folio-feature">
+          <div>
+            <p class="folio-caption">From my work</p><h2 id="proof-heading">An example from practice.</h2><p>{{ .proof_text }}</p>
+            <div class="folio-links">
+              {{ $examples := slice .proof }}
+              {{ with .additional_proof }}{{ $examples = $examples | append . }}{{ end }}
+              {{ range $examples }}
+                {{ with index (where site.Data.work_examples.cases "id" .) 0 }}
+                  <a href="{{ (.detail_url | default (printf "/work/#%s" .id)) | relURL }}">{{ .detail_label | default .title }}</a>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+          <aside><h3 id="value-heading">{{ .value_heading }}</h3><p>{{ .value }}</p></aside>
+        </div>
+      </section>
+      <section class="s46-shell folio-spread" aria-labelledby="process-heading">
+        <h2 id="process-heading">How the work proceeds.</h2>
+        <ol class="folio-method">{{ range .process }}<li><strong>{{ index . 0 }}</strong><p>{{ index . 1 }}</p></li>{{ end }}</ol>
+      </section>
+      <section class="s46-shell folio-spread folio-ruled" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Before we start.</h2>
         <div class="s46-faq">
           {{ range .faqs }}<details><summary>{{ index . 0 }}<span aria-hidden="true">+</span></summary><div><p>{{ index . 1 }}</p></div></details>{{ end }}
         </div>
       </section>
-
-      <section class="s46-section" aria-labelledby="related-heading">
-        <div class="s46-section-heading"><h2 id="related-heading">Related support.</h2><a class="s46-text-link" href="{{ "/services/" | relURL }}">All measurement services <span aria-hidden="true">→</span></a></div>
-        <div class="s46-related">
-          {{ range .related }}
-            {{ $related := index (where site.Data.service_pages "slug" .) 0 }}
-            <a class="s46-service-card" href="{{ printf "/%s/" . | relURL }}"><h3>{{ $related.name }} <span aria-hidden="true">↗</span></h3><p>{{ $related.short }}</p></a>
-          {{ end }}
+      <section class="folio-paper" aria-labelledby="related-heading">
+        <div class="s46-shell folio-spread">
+          <div><h2 id="related-heading">Related support.</h2><a href="{{ "services/" | relURL }}">All measurement services</a></div>
+          <dl class="folio-index">
+            {{ range .related }}
+              {{ with index (where site.Data.service_pages "slug" .) 0 }}
+                <div><dt><a href="{{ printf "%s/" .slug | relURL }}">{{ .name }}</a></dt><dd>{{ .short }}</dd></div>
+              {{ end }}
+            {{ end }}
+          </dl>
         </div>
       </section>
-
-      <section class="s46-cta" aria-labelledby="service-cta-heading"><div><p class="s46-eyebrow">Start a conversation</p><h2 id="service-cta-heading">Tell me what needs to be clearer.</h2><p>Describe the decision, the reporting problem or the journey you need to measure.</p></div><a class="s46-button" href="{{ "/contact/" | relURL }}">{{ .cta }} <span aria-hidden="true">↗</span></a></section>
+      <section class="s46-shell folio-close" aria-labelledby="service-cta-heading">
+        <div><h2 id="service-cta-heading">Tell me what needs to be clearer.</h2><p>Describe the decision, the reporting problem or the journey you need to measure.</p></div>
+        <a class="s46-button" href="{{ "contact/" | relURL }}">{{ .cta }}</a>
+      </section>
     </div>
   {{ end }}
 {{ end }}

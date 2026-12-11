@@ -5,11 +5,13 @@ meta_description: "Meet Warrick Hunter, the independent consultant behind Studio
 og_image: "/images/og-image-v2.png"
 url: "/about/"
 draft: false
-image: "/images/avatar.png"
+image: "images/warrick-hunter-portrait.jpg"
 outputs: ["HTML"]
 ---
 
 I’m Warrick Hunter, an independent marketing measurement and analytics consultant based in Auckland.
+
+<!--more-->
 
 I help organisations and agency teams understand their performance, improve the evidence behind their reporting and decide what to do next.
 
