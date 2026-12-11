@@ -1998,3 +1998,171 @@ html.dark .s46-button {
 .s46-work-sample .s46-prose-table th:first-child {
   width: 32%;
 }
+
+/* Homepage and services directory */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif/InstrumentSerif-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.s46-editorial {
+  --s46-display: "Instrument Serif", Georgia, serif;
+}
+.s46-editorial h1,
+.s46-home-notes section h2,
+.s46-directory-note h2 {
+  font-family: var(--s46-display);
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.s46-editorial h1 {
+  font-size: clamp(3.6rem, 6.1vw, 5.8rem);
+}
+.s46-cover,
+.s46-home-notes,
+.s46-directory {
+  display: grid;
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+.s46-cover {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: clamp(2.75rem, 6.5vw, 6rem);
+}
+.s46-cover-intro > p,
+.s46-directory-intro > p {
+  max-width: 48ch;
+  margin: 1.5rem 0;
+  font-size: clamp(1.08rem, 1.45vw, 1.27rem);
+  line-height: 1.55;
+}
+.s46-editorial-link,
+.s46-service-index li a,
+.s46-directory-list a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--s46-muted);
+}
+.s46-editorial-link {
+  color: var(--s46-red);
+  text-decoration-color: currentColor;
+  font-weight: 550;
+}
+.s46-editorial a:hover {
+  color: var(--s46-red);
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+.s46-cover-photo {
+  margin: 0;
+}
+.s46-cover-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.s46-cover-photo figcaption {
+  margin-top: 0.55rem;
+  color: var(--s46-muted);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.s46-home-notes,
+.s46-directory {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  border-top: 1px solid var(--s46-ink);
+}
+.s46-home-notes {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(4rem, 7vw, 6rem);
+}
+.s46-editorial .s46-editorial-label,
+.s46-service-index h2 {
+  margin: 0 0 1.1rem;
+  font: 600 1rem/1.45 var(--s46-font);
+  letter-spacing: 0;
+}
+.s46-home-notes section h2 {
+  font-size: clamp(2.75rem, 4.2vw, 4rem);
+  margin: 0 0 1rem;
+}
+.s46-home-notes section > p:not(.s46-editorial-label) {
+  max-width: 53ch;
+  font-size: 1.08rem;
+}
+.s46-service-index ul,
+.s46-directory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.s46-service-index li a {
+  display: inline-block;
+  padding-block: 0.22rem;
+}
+.s46-service-index > .s46-editorial-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
+.s46-directory-intro {
+  padding-block: clamp(2.75rem, 6.5vw, 5.5rem) clamp(1.75rem, 3.5vw, 3.25rem);
+}
+.s46-directory-intro p {
+  max-width: 55ch;
+  margin-bottom: 0;
+}
+.s46-directory {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  padding-top: 0.4rem;
+}
+.s46-directory-list li {
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--s46-line);
+}
+.s46-directory-list h2 {
+  font: 600 clamp(1.2rem, 2vw, 1.55rem)/1.35 var(--s46-font);
+  letter-spacing: -0.025em;
+  margin: 0 0 0.45rem;
+}
+.s46-directory-list p,
+.s46-directory-note p {
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.55;
+}
+.s46-directory-note {
+  padding-top: 1.2rem;
+}
+.s46-directory-note h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.15rem, 3.3vw, 3.25rem);
+}
+.s46-directory-note p + p {
+  margin-top: 1rem;
+}
+.s46-directory-contact {
+  margin: 2rem 0 clamp(3.5rem, 6vw, 5rem);
+}
+@media (max-width: 760px) {
+  .s46-cover,
+  .s46-home-notes,
+  .s46-directory {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .s46-cover {
+    padding-block: 2.5rem 2rem;
+  }
+  .s46-editorial h1 {
+    font-size: clamp(3.1rem, 12vw, 4.5rem);
+  }
+  .s46-directory-note {
+    padding: 0;
+  }
+}

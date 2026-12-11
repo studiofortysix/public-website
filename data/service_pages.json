@@ -1,6 +1,7 @@
 [
   {
     "slug": "ga4-gtm-audit",
+    "directory_summary": "Check what fires in Google Analytics and Tag Manager, where enquiries go missing and which fixes come first.",
     "name": "GA4 & GTM audits",
     "short": "Check what you can trust",
     "lede": "Know which numbers you can trust before you use them to make a decision.",
@@ -88,6 +89,7 @@
   },
   {
     "slug": "conversion-tracking",
+    "directory_summary": "Set up and test the events behind your forms, bookings and purchases.",
     "name": "Conversion tracking",
     "short": "Measure the action that matters",
     "lede": "Measure accepted enquiries and completed actions with tracking your team can understand.",
@@ -165,6 +167,7 @@
   },
   {
     "slug": "dashboards-reporting",
+    "directory_summary": "Bring campaign spend, enquiries and sales into a report your team can read together.",
     "name": "Dashboards & reporting",
     "short": "Make the report useful",
     "lede": "Spend less time collecting figures and more time understanding what they mean.",
@@ -255,6 +258,7 @@
   },
   {
     "slug": "measurement-strategy",
+    "directory_summary": "Agree what counts as a lead or customer, which system records it and what your developer needs to build.",
     "name": "Measurement strategy",
     "short": "Define what success means",
     "lede": "Agree what success means before asking your tools to report it.",
@@ -366,6 +370,7 @@
   },
   {
     "slug": "agency-analytics-support",
+    "directory_summary": "Bring me in alongside your team to troubleshoot a client’s tracking or deliver their reporting.",
     "name": "Analytics support for agencies",
     "short": "Add specialist delivery capacity",
     "lede": "Add experienced measurement support while keeping a clear client relationship.",
@@ -444,6 +449,7 @@
   },
   {
     "slug": "public-sector-analytics",
+    "directory_summary": "Report on website and portal use across public services, member bodies and regulators.",
     "name": "Public sector & regulatory analytics",
     "short": "Make website reporting defensible",
     "lede": "Understand how your website supports the people who use it, with measures your team can explain.",
