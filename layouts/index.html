@@ -10,12 +10,12 @@
     </div>
     <figure>
       {{ $portrait := resources.Get .Params.banner.image }}
-      {{ $small := $portrait.Resize "640x webp q80" }}
-      {{ $large := $portrait.Resize "1000x webp q82" }}
-      <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1000w"
-           sizes="(max-width: 760px) 100vw, (max-width: 1192px) 48vw, 560px"
+      {{ $small := $portrait.Resize "480x webp q82" }}
+      {{ $large := $portrait.Resize "960x webp q84" }}
+      <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+           sizes="(max-width: 488px) calc(100vw - 40px), (max-width: 760px) 448px, (max-width: 1000px) 46vw, 448px"
            width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .Params.banner.image_alt }}" fetchpriority="high">
-      <figcaption>Warrick Hunter, Auckland. Dashboard shown with illustrative data.</figcaption>
+      <figcaption>Warrick Hunter, Auckland.</figcaption>
     </figure>
   </header>
   <nav class="s46-shell folio-shortcuts" aria-label="Jump to a measurement question">

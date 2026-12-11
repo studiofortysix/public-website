@@ -2064,7 +2064,11 @@ html.dark .s46-button {
   font-size: clamp(1.1rem, 1.45vw, 1.28rem);
   line-height: 1.55;
 }
-.folio-cover figure { margin: 0; }
+.folio-cover figure {
+  width: min(100%, 448px);
+  justify-self: center;
+  margin: 0;
+}
 .folio-cover img { display: block; width: 100%; height: auto; }
 .folio-cover figcaption, .s46-folio .folio-footnote {
   font-size: 0.83rem;
