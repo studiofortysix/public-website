@@ -243,12 +243,17 @@
         "Where access and usable records are available, we can scope a report that connects the relevant information. The definitions, matching method and source limitations need to be explicit."
       ],
       [
+        "How can we check an AI-generated monthly report?",
+        "We can build checks into your reporting routine. Pick a claim, trace the figures back to the dashboard and compare dates, filters and definitions. I can teach your team to flag explanations that the data can’t support."
+      ],
+      [
         "Can you provide ongoing interpretation?",
         "Ongoing reporting or analysis can be agreed alongside the dashboard. The questions, cadence, deliverables and capacity are defined as part of that arrangement."
       ]
     ],
     "cta": "Discuss your reporting",
     "related": [
+      "google-analytics-training",
       "measurement-strategy",
       "ga4-gtm-audit"
     ]
@@ -320,12 +325,17 @@
         "Not in every case. I help improve the available evidence and make the limits clear, including offline steps, returning visitors and unknown sources."
       ],
       [
+        "How do we prepare our marketing data for AI analysis?",
+        "I can help you document what each measure means, which source to trust and what to exclude. We’ll test a typical question against a known answer, then agree what your team should verify before using an AI recommendation."
+      ],
+      [
         "Can this start before a website rebuild?",
         "Yes. A measurement brief can establish the required journeys, events and business definitions before your developer implements the new website."
       ]
     ],
     "cta": "Discuss your measurement plan",
     "related": [
+      "google-analytics-training",
       "ga4-gtm-audit",
       "dashboards-reporting"
     ],
@@ -522,9 +532,9 @@
   {
     "slug": "google-analytics-training",
     "name": "Google Analytics training",
-    "short": "Learn GA4 using your own data",
-    "lede": "Learn to answer your team’s day-to-day questions in GA4 using your own reports and data.",
-    "intro": "I start by learning how your team uses Google Analytics and what you’d like to do with it. I then design practical, in-house training around your own GA4 account, from a short session on one question to a series of workshops.",
+    "short": "Practise answering real business questions in GA4 and checking AI-generated analysis.",
+    "lede": "Learn GA4 using your own reports, with the option to practise checking AI-generated answers against the numbers.",
+    "intro": "I design in-house sessions around your team’s questions and your own GA4 account. We can also use ChatGPT, Claude or Gemini to investigate a campaign, check the figures and decide whether the recommendation holds up.",
     "audience": "Small business owners, marketing teams, agencies, enterprise organisations and education providers.",
     "cta": "Discuss training for your team"
   }
