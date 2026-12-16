@@ -1,0 +1,81 @@
+{{ define "main" }}
+<div class="s46-folio">
+  <div class="s46-shell">
+    <nav class="folio-breadcrumb" aria-label="Breadcrumb"><a href="{{ "services/" | relURL }}">Services</a> / Google Analytics training</nav>
+    <header class="folio-cover folio-service-cover">
+      <div>
+        <p class="folio-caption">Google Analytics training · Auckland &amp; New Zealand</p>
+        <h1>{{ .Title }}</h1>
+        <p class="folio-lead">In-house Google Analytics training tailored to your business, your people and your data.</p>
+        <p>I start by finding out how you use GA4 today and where you get stuck. We work through those questions together in your own account, using reports you’ll recognise and examples from your business.</p>
+        <div class="folio-actions"><a class="s46-button" href="{{ "contact/" | relURL }}">Discuss training for your team</a><a href="#education">For education providers</a></div>
+      </div>
+      <aside class="folio-service-note">
+        <h2>What would you like to work out?</h2>
+        <ul>
+          <li>Which campaigns brought us enquiries last month?</li>
+          <li>Why does Google Ads show more leads than GA4?</li>
+          <li>Where are people dropping out of our booking process?</li>
+        </ul>
+      </aside>
+    </header>
+  </div>
+  <section class="s46-shell folio-spread folio-ruled">
+    <div><h2>Training designed around you.</h2>
+      <p>You might run a small business and want to understand one report. Or you might lead an enterprise team and need several departments to agree on how they measure performance.</p>
+      <p>We can cover one question in a short session or work through a series of workshops at your premises.</p>
+    </div>
+    <div>
+      <h3>What could we cover?</h3>
+      <ul class="folio-bullets">
+        <li>Finding out how people reach your website and which campaigns bring them back.</li>
+        <li>Checking what your events and key events actually count.</li>
+        <li>Using GA4 reports and explorations to follow a customer journey.</li>
+        <li>Spotting gaps in your data and knowing when to check another source.</li>
+        <li>Connecting enquiries to sales records and explaining the results to management.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="folio-band">
+    <div class="s46-shell folio-feature">
+      <div>
+        <p class="folio-caption">A workshop example</p>
+        <h2>Which campaign brought us paying customers?</h2>
+        <p>Imagine you’ve got two campaigns running. One brings in twice as many enquiries. Which one deserves more of next month’s budget?</p>
+        <p>We’d open your acquisition report, check what counts as an enquiry and see whether you can match those enquiries to sales in your CRM. If a link is missing, we’ll work out what you can confidently say at the next meeting.</p>
+      </div>
+      <aside><h3>How I teach.</h3>
+        <p>I’m Warrick Hunter, an independent analytics consultant based in Auckland. My background in coaching and teaching has shaped how I run a session. I keep things relaxed, make room for questions and give everyone a chance to try things for themselves.</p>
+        <p>My aim is for you to open GA4 the next morning and know where to start.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="s46-shell folio-spread">
+    <h2>How it works.</h2>
+    <ol class="folio-method">
+      <li><strong>Understand your business</strong><p>We talk about who’s coming, their experience and what they’d like to do independently afterwards.</p></li>
+      <li><strong>Review your setup</strong><p>You show me how you use GA4, the reports you rely on and the questions that keep coming up.</p></li>
+      <li><strong>Design the training</strong><p>I prepare exercises around your own data. We agree on the topics and how much time to spend on each.</p></li>
+      <li><strong>Work through it together</strong><p>I come to you. We work through the exercises in your account, with time to explore questions as they arise.</p></li>
+    </ol>
+  </section>
+  <section id="education" class="s46-shell folio-spread folio-ruled">
+    <h2>For universities and education providers.</h2>
+    <div><p>I’m available for guest lectures and practical workshops for marketing students at universities, polytechnics and other education providers.</p>
+      <p>Students can work through a campaign brief, question the figures and decide what they’d recommend to a client. I also run sessions for teaching teams who want to build their own GA4 skills or bring current industry examples into the classroom.</p>
+    </div>
+  </section>
+  <section class="s46-shell folio-close">
+    <div><h2>Let’s talk about your team.</h2>
+      <p>Tell me who’s involved, where you’re based and what you’d like people to be able to do after the training. I’ll recommend an approach and provide a tailored quote.</p>
+      <p id="training-bookings" hidden><strong>Planning your team’s professional development for 2027?</strong> I’m taking enquiries for in-house Google Analytics training in the new year.</p>
+      <script>
+        if (Date.now() < Date.parse("2027-01-01T00:00:00+13:00")) {
+          document.getElementById("training-bookings").hidden = false;
+        }
+      </script>
+    </div>
+    <a class="s46-button" href="{{ "contact/" | relURL }}">Discuss your training requirements</a>
+  </section>
+</div>
+{{ end }}
