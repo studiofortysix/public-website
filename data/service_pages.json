@@ -518,5 +518,14 @@
       "dashboards-reporting",
       "measurement-strategy"
     ]
+  },
+  {
+    "slug": "google-analytics-training",
+    "name": "Google Analytics training",
+    "short": "Learn GA4 using your own data",
+    "lede": "Learn to answer your team’s day-to-day questions in GA4 using your own reports and data.",
+    "intro": "I start by learning how your team uses Google Analytics and what you’d like to do with it. I then design practical, in-house training around your own GA4 account, from a short session on one question to a series of workshops.",
+    "audience": "Small business owners, marketing teams, agencies, enterprise organisations and education providers.",
+    "cta": "Discuss training for your team"
   }
 ]
