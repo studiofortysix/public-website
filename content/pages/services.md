@@ -1,11 +1,12 @@
 ---
 title: "Google Analytics & Measurement Services"
 seo_title: "Google Analytics Services in Auckland & NZ"
-meta_description: "Independent Google Analytics (GA4) audits, conversion tracking and reporting for New Zealand organisations and agencies. Based in Auckland, working across NZ."
+meta_description: "Google Analytics audits, in-house GA4 training, conversion tracking and reporting for NZ organisations and agencies. Work directly with Warrick Hunter in Auckland."
 og_image: "/images/og-image-v2.png"
 url: "/services/"
 draft: false
 layout: "services"
+lastmod: "2027-01-01"
 ---
 
 <!-- Page copy is rendered from layouts/pages/services.html and data/service_pages.json.

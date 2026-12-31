@@ -17,6 +17,11 @@ url = "/services/"
 weight = 30
 
 [[main]]
+name = "Training"
+url = "/google-analytics-training/"
+weight = 31
+
+[[main]]
 name = "Contact"
 url = "/contact/"
 weight = 40

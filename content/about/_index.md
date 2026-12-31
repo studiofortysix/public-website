@@ -1,15 +1,16 @@
 ---
 title: "One experienced specialist. A practical point of view."
 seo_title: "About Warrick Hunter | Independent Analytics Consultant NZ"
-meta_description: "Meet Warrick Hunter, the independent consultant behind Studio 46. Practical marketing measurement, analytics and reporting support for NZ organisations."
+meta_description: "Meet Warrick Hunter, Auckland-based analytics consultant and GA4 trainer. Practical measurement, reporting and in-house workshops for New Zealand teams."
 og_image: "/images/og-image-v2.png"
 url: "/about/"
 draft: false
 image: "images/warrick-hunter-portrait.jpg"
 outputs: ["HTML"]
+lastmod: "2027-01-01"
 ---
 
-I’m Warrick Hunter, an independent marketing measurement and analytics consultant based in Auckland.
+I’m Warrick Hunter, an independent analytics consultant and Google Analytics trainer based in Auckland.
 
 <!--more-->
 
@@ -22,6 +23,14 @@ My work moves between business questions and the systems that record the answers
 Before working in digital marketing, I was a Navy electronics technician. That background in fault-finding still shapes how I work: trace the problem, test the explanation and leave a clear record of what was found.
 
 I have more than 15 years of experience in digital marketing. Alongside Studio 46, I volunteer as a firefighter. Both roles reinforce the value of calm communication, preparation and being useful to the people around you.
+
+## How I teach a marketing team
+
+I like to start with a question someone has to answer at work. If the sales team received 60 enquiries and GA4 reports 85, where would you look first?
+
+In a workshop, one person finds the figure in GA4 while a colleague checks what the event actually records. Then they swap roles. Getting people to explain what they found in their own words is how I know the lesson has landed.
+
+My [in-house GA4 and data literacy training](/google-analytics-training/) is built around your team’s reports. You can [try a ten-minute campaign exercise](/resources/ga4-campaign-worksheet/) to see how it works.
 
 ## How I work with clients.
 

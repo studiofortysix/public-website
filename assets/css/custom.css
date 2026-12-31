@@ -2320,3 +2320,20 @@ html.dark .s46-button {
   .folio-reading-grid > .folio-prose:not(:only-child) { border-top: 1px solid var(--s46-line); padding-top: 1.8rem; }
   .folio-sample :is(th, td) { padding-inline: 0.3rem; }
 }
+
+/* Keep longer training headlines and actions comfortable on narrow screens. */
+.s46-training h1, .s46-worksheet h1 {
+  font-size: clamp(2.9rem, 5.6vw, 5.15rem);
+}
+.s46-training .s46-faq summary { padding-right: 12px; }
+.s46-training .folio-service-note .folio-actions { margin-top: 1.3rem; }
+.s46-training .folio-entries p:last-child { margin-bottom: 0; }
+.s46-training .s46-button, .s46-worksheet .s46-button {
+  white-space: normal;
+  text-align: center;
+}
+.s46-mobile-menu a[aria-current] { color: var(--s46-red); }
+.s46-mobile-menu > nav { max-height: calc(100dvh - 76px); overflow-y: auto; }
+@media (min-width: 761px) and (max-width: 1120px) {
+  .folio-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+}

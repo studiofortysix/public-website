@@ -42,6 +42,7 @@ function setup({
   enabled = false,
   sitekey = '',
   protocol = 'https:',
+  search = '',
   dark = false,
   errorOnReset = false,
   dataLayer,
@@ -52,11 +53,18 @@ function setup({
   const result = new Element({ hidden: true });
   const emailError = new Element({ hidden: true });
   const spamCheck = new Element();
+  const heading = new Element({
+    textContent: 'What needs to be clearer?',
+    dataset: { trainingCopy: 'Plan a GA4 workshop for your team' },
+  });
   const elements = {
     firstname: new Element({ value: '  Jane  ' }),
     lastname: new Element({ value: '  Example  ' }),
     email: new Element({ value: '  jane@example.test  ', validity: { valid: true } }),
-    enquiry: new Element({ value: '  Please review our reporting.  ' }),
+    enquiry: new Element({
+      value: '  Please review our reporting.  ', maxLength: 4000,
+      dataset: { trainingPlaceholder: 'We’re ten marketers in Auckland.' },
+    }),
     website: new Element(),
   };
   const selectors = {
@@ -92,11 +100,13 @@ function setup({
   const context = vm.createContext({
     document: {
       querySelector: selector => selector === '[data-s46-enquiry]' ? form : null,
+      querySelectorAll: selector => selector === '[data-training-copy]' ? [heading] : [],
       documentElement: { classList: { contains: name => dark && name === 'dark' } },
       createElement: tagName => new Element({ tagName }),
     },
     window,
-    location: { protocol },
+    location: { protocol, search },
+    URLSearchParams,
     Date: { now: () => fixedTime },
     AbortSignal: { timeout(ms) { timeouts.push(ms); return { mockedTimeout: ms }; } },
     fetch(url, options) {
@@ -106,7 +116,7 @@ function setup({
   });
   vm.runInContext(source, context, { filename: 'enquiry-form.js' });
   return {
-    form, button, buttonText, result, emailError, elements, scripts,
+    form, heading, button, buttonText, result, emailError, elements, scripts,
     requests, renders, resets, timeouts, widgetId, spamCheck,
     get dataLayer() { return window.dataLayer; },
     submit: () => form.dispatch('submit'),
@@ -135,6 +145,49 @@ function assertNoDeliveryClaim(harness) {
   assert.notEqual(harness.buttonText.textContent, 'Enquiry sent');
   assert.equal(harness.dataLayer?.length ?? 0, 0);
 }
+
+test('training links set the prompts and preserve the topic for an email-only enquiry', async () => {
+  const h = configured({
+    search: '?utm_source=example&topic=training',
+    fetchHandler: async () => response(true, { accepted: true }),
+  });
+  assert.equal(h.heading.textContent, h.heading.dataset.trainingCopy);
+  assert.equal(h.elements.enquiry.placeholder, h.elements.enquiry.dataset.trainingPlaceholder);
+  assert.equal(h.buttonText.textContent, 'Send training enquiry');
+  h.elements.enquiry.value = '   ';
+  h.elements.firstname.value = h.elements.lastname.value = '';
+  await h.submit();
+  assert.equal(JSON.parse(h.requests[0].options.body).enquiry, 'GA4 training enquiry');
+  assert.deepEqual(JSON.parse(JSON.stringify(h.dataLayer)), [{
+    event: 'studio46_enquiry_accepted', form_id: 'studio46_enquiry', form_name: 'website_enquiry',
+    enquiry_topic: 'ga4_training',
+  }]);
+});
+
+test('training enquiry reserves room for exactly one topic within the server limit', async () => {
+  const h = configured({
+    search: '?topic=training',
+    fetchHandler: async () => response(true, { accepted: true }),
+  });
+  h.rerun();
+  h.elements.enquiry.value = 'a'.repeat(h.elements.enquiry.maxLength);
+  await h.submit();
+  const { enquiry } = JSON.parse(h.requests[0].options.body);
+  assert.equal(enquiry, 'GA4 training enquiry\n\n' + h.elements.enquiry.value);
+  assert.equal(enquiry.length, 4000);
+});
+
+test('other topic values leave the generic enquiry and its full message limit unchanged', async () => {
+  const h = configured({
+    search: '?topic=training-custom',
+    fetchHandler: async () => response(true, { accepted: true }),
+  });
+  assert.equal(h.heading.textContent, 'What needs to be clearer?');
+  assert.equal(h.elements.enquiry.maxLength, 4000);
+  assert.equal(h.buttonText.textContent, 'Send enquiry');
+  await h.submit();
+  assert.equal(JSON.parse(h.requests[0].options.body).enquiry, h.elements.enquiry.value.trim());
+});
 
 test('review validates locally, retains entered values and never loads or sends externally', async () => {
   const h = setup();

@@ -87,6 +87,15 @@
     ]
   },
   {
+    "slug": "google-analytics-training",
+    "name": "Google Analytics training",
+    "short": "Learn to check GA4 reports, compare campaign results and explain a budget decision.",
+    "lede": "Learn to use GA4 and make campaign decisions in a workshop built around your own reports.",
+    "intro": "I run in-house Google Analytics 4 and data literacy workshops in Auckland and across NZ. Your team works with its own reports to check lead counts, compare campaigns with sales and explain what to do next. We can also practise checking AI-generated analysis.",
+    "audience": "Marketing and reporting teams with mixed experience, including those without an in-house analyst. I also teach business owners, agencies and educators.",
+    "cta": "Discuss training for your team"
+  },
+  {
     "slug": "conversion-tracking",
     "name": "Conversion tracking",
     "short": "Measure the action that matters",
@@ -528,14 +537,5 @@
       "dashboards-reporting",
       "measurement-strategy"
     ]
-  },
-  {
-    "slug": "google-analytics-training",
-    "name": "Google Analytics training",
-    "short": "Practise answering real business questions in GA4 and checking AI-generated analysis.",
-    "lede": "Learn GA4 using your own reports, with the option to practise checking AI-generated answers against the numbers.",
-    "intro": "I design in-house sessions around your team’s questions and your own GA4 account. We can also use ChatGPT, Claude or Gemini to investigate a campaign, check the figures and decide whether the recommendation holds up.",
-    "audience": "Small business owners, marketing teams, agencies, enterprise organisations and education providers.",
-    "cta": "Discuss training for your team"
   }
 ]
