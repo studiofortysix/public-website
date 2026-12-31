@@ -1,100 +1,147 @@
 {{ define "main" }}
-<div class="s46-folio">
+{{ $enquire := "contact/?topic=training" | relURL }}
+{{ $worksheet := "resources/ga4-campaign-worksheet/" | relURL }}
+<div class="s46-folio s46-training">
   <div class="s46-shell">
     <nav class="folio-breadcrumb" aria-label="Breadcrumb"><a href="{{ "services/" | relURL }}">Services</a> / Google Analytics training</nav>
     <header class="folio-cover folio-service-cover">
       <div>
-        <p class="folio-caption">Google Analytics training · Auckland &amp; New Zealand</p>
+        <p class="folio-caption">Google Analytics 4 workshops · Auckland &amp; New Zealand</p>
         <h1>{{ .Title }}</h1>
-        <p class="folio-lead">In-house Google Analytics training tailored to your business, your people and your data.</p>
-        <p>I start by finding out how you use GA4 today and where you get stuck. We work through those questions together in your own account, using reports you’ll recognise and examples from your business.</p>
-        <div class="folio-actions"><a class="s46-button" href="{{ "contact/" | relURL }}">Discuss training for your team</a><a href="#ga4-ai">Using GA4 with AI</a><a href="#education">For education providers</a></div>
+        <p class="folio-lead">Which campaigns brought in enquiries? How many became customers? Where would you spend next month’s budget?</p>
+        <p>I’m Warrick Hunter. I come to your workplace and teach your team how to answer those questions using your own Google Analytics 4 reports and sales figures.</p>
+        <div class="folio-actions">
+          <a class="s46-button" href="{{ $enquire }}">Ask for an outline and quote</a>
+          <a href="#workshops">Compare workshops</a>
+        </div>
       </div>
       <aside class="folio-service-note">
-        <h2>What would you like to work out?</h2>
+        <p class="folio-caption">GA4 in the real world</p>
+        <h2>What could your team do the next morning?</h2>
         <ul>
-          <li>Which campaigns brought us enquiries last month?</li>
-          <li>Why does Google Ads show more leads than GA4?</li>
-          <li>Where are people dropping out of our booking process?</li>
+          <li>Find the campaigns driving enquiries without waiting for an analyst.</li>
+          <li>Investigate <a href="{{ "resources/google-ads-ga4-lead-counts/" | relURL }}">why Google Ads and GA4 show different lead counts</a>.</li>
+          <li>Explain a change in sales to management and identify what still needs checking.</li>
         </ul>
+        <p class="folio-actions"><a href="#team-example">See a session for ten people</a></p>
       </aside>
     </header>
   </div>
-  <section class="s46-shell folio-spread folio-ruled">
-    <div><h2>Training designed around you.</h2>
-      <p>You might run a small business and want to understand one report. Or you might lead an enterprise team and need several departments to agree on how they measure performance.</p>
-      <p>We can cover one question in a short session or work through a series of workshops at your premises.</p>
+  <section id="workshops" class="s46-shell folio-spread folio-ruled" aria-labelledby="workshops-heading">
+    <div>
+      <h2 id="workshops-heading">Choose a starting point</h2>
+      <p>These are example formats. We can focus on one report, spend a day together or split the training into shorter sessions so people can practise in between.</p>
+      <p><strong>How much does it cost?</strong> I quote for your team based on preparation, group size, workshop length, location and any follow-up you’d like. We agree on the fee and what’s included before you book.</p>
+      <a href="{{ $enquire }}">Request a team quote</a>
+    </div>
+    <div class="folio-entries">
+      <article>
+        <p class="folio-caption">Half day</p>
+        <h3>Understanding GA4</h3>
+        <p>For people who open Analytics and wonder where to start. Find your traffic sources, compare campaigns and follow a customer journey. Check what your key events count and save a report you can use again.</p>
+      </article>
+      <article>
+        <p class="folio-caption">Full day or two shorter sessions</p>
+        <h3>Marketing data literacy</h3>
+        <p>For teams responsible for campaign decisions. Compare GA4 with Google Ads and sales records, investigate differences and make a recommendation you can defend at your next budget meeting.</p>
+      </article>
+      <article>
+        <p class="folio-caption">Optional half day</p>
+        <h3>GA4 and AI</h3>
+        <p>For teams already using AI or looking to try it. Test a campaign summary against the source figures and spot conclusions the evidence can’t support.</p>
+        <a href="#ga4-ai">See how we check AI answers</a>
+      </article>
+    </div>
+  </section>
+  <section class="folio-band" aria-labelledby="lesson-heading">
+    <div class="s46-shell folio-feature">
+      <div>
+        <p class="folio-caption">Try a lesson · 10 minutes</p>
+        <h2 id="lesson-heading">Which campaign deserves more budget?</h2>
+        <p>You spend $5,000 on each of two campaigns. One brings in 100 enquiries, the other just 50. On cost per enquiry alone, the first looks like the obvious winner.</p>
+        <p>Now add the sales figures. Five people from the first campaign became customers, compared with ten from the second. What would you want to know before moving the money?</p>
+        <a href="{{ $worksheet }}">Try the free GA4 campaign worksheet</a>
+        <p class="folio-footnote">Illustrative figures. Work online or print the exercise and answers for your team.</p>
+      </div>
+      <aside>
+        <h3>How I teach</h3>
+        <p>I’ll ask each person to make a call before I show the next set of figures. That gives everyone a reason to question the report, including the people who rarely use GA4.</p>
+        <p>I bring more than 15 years in digital marketing and a background in coaching and teaching. I’m based in Auckland and work with teams across New Zealand.</p>
+        <a href="{{ "about/" | relURL }}">About Warrick Hunter</a>
+      </aside>
+    </div>
+  </section>
+  <section id="team-example" class="s46-shell folio-spread" aria-labelledby="example-heading">
+    <div>
+      <p class="folio-caption">Example agenda · Three hours</p>
+      <h2 id="example-heading">Ten people, different levels of experience</h2>
+      <p>Before the workshop, we talk through your team’s experience and review the reports you use. I build the exercises around a decision you need to make.</p>
+      <p>For a group of ten, I might pair a newer marketer with a regular report user. They take turns driving the report and questioning what it shows.</p>
     </div>
     <div>
-      <h3>What could we cover?</h3>
-      <ul class="folio-bullets">
-        <li>Finding out how people reach your website and which campaigns bring them back.</li>
-        <li>Checking what your events and key events actually count.</li>
-        <li>Using GA4 reports and explorations to follow a customer journey.</li>
-        <li>Spotting gaps in your data and knowing when to check another source.</li>
-        <li>Connecting enquiries to sales records and explaining the results to management.</li>
-      </ul>
+      <dl class="folio-index">
+        <div><dt>First 45 minutes</dt><dd>Find a campaign in GA4. Check the date range, traffic source and event behind the enquiry count.</dd></div>
+        <div><dt>Next 60 minutes</dt><dd>Compare enquiries with sales records. Investigate missing or duplicate entries and work out the ad spend per customer.</dd></div>
+        <div><dt>Final 75 minutes</dt><dd>After a ten-minute break, each pair explains where they’d spend next, what could change their mind and how they’d check the result next month.</dd></div>
+      </dl>
+      <p class="folio-boundary">Your team leaves with a campaign comparison and a recommendation they can explain. You can reuse the <a href="{{ $worksheet }}">printable worksheet</a> or arrange a follow-up session to review your next report.</p>
     </div>
   </section>
   <section id="ga4-ai" class="folio-paper" aria-labelledby="ai-heading">
     <div class="s46-shell folio-spread">
       <div>
         <p class="folio-caption">Optional workshop</p>
-        <h2 id="ai-heading">Using Google Analytics with AI.</h2>
-        <p>What would you ask ChatGPT, Claude or Gemini about your marketing if you could check the answer yourself?</p>
-        <p>Bring a question from your next marketing meeting. I’ll show you how to choose the right GA4 figures, explain what they mean to your business and test the advice you get back.</p>
+        <h2 id="ai-heading">Using Google Analytics with AI</h2>
+        <p>Bring a question you’d ask ChatGPT, Claude or Gemini. We’ll use an approved tool and a summary your organisation permits, or practise with sample data.</p>
       </div>
-      <div>
-        <dl class="folio-index">
-          <div><dt>Start with the data</dt><dd>Trace a figure back to the event that produced it. Does your enquiry count include every click on the submit button, or only forms your team received?</dd></div>
-          <div><dt>Ask a better question</dt><dd>Give the assistant your definitions, reporting dates and comparison period. Ask it to show the calculation, flag missing information and separate observations from possible explanations.</dd></div>
-          <div><dt>Check the recommendation</dt><dd>Reproduce the key figures in GA4, compare them with business records and decide what you’d be comfortable recommending to management.</dd></div>
-        </dl>
-        <p>We’ll use an approved tool and a summary export your organisation permits, or practise with sample data. You don’t need a live AI connection. I quote separately for setting up integrations.</p>
-      </div>
+      <ol class="folio-method">
+        <li><strong>Check the source.</strong><p>Trace a figure back to the event behind it. Was it a button click or an enquiry your team received?</p></li>
+        <li><strong>Ask for the working.</strong><p>Give the assistant your definitions and comparison dates. Ask it to show the calculation, flag missing information and separate observations from possible explanations.</p></li>
+        <li><strong>Test the advice.</strong><p>Reproduce the figures in GA4 and compare them with your business records before you recommend a change.</p></li>
+      </ol>
     </div>
   </section>
-  <section class="folio-band">
-    <div class="s46-shell folio-feature">
-      <div>
-        <p class="folio-caption">A workshop example</p>
-        <h2>Which campaign brought us paying customers?</h2>
-        <p>In this exercise, two campaigns cost $5,000 each. One brings in 100 enquiries and the other brings in 50. We ask an AI assistant which campaign deserves more budget and see whether it spots what’s missing.</p>
-        <p>Then we add the sales figures. The first campaign won five customers and the second won ten. Each customer cost $1,000 in the first campaign and $500 in the second.</p>
-        <p>Your team checks the maths and decides what else they’d want to know about customer value before moving any money.</p>
-      </div>
-      <aside><h3>How I teach.</h3>
-        <p>I’m Warrick Hunter, an independent analytics consultant based in Auckland. My background in coaching and teaching has shaped how I run a session. I keep things relaxed, make room for questions and give everyone a chance to try things for themselves.</p>
-        <p>My aim is for you to open GA4 the next morning and know where to start.</p>
-      </aside>
+  <section class="s46-shell folio-spread" aria-labelledby="planning-heading">
+    <h2 id="planning-heading">Planning your workshop</h2>
+    <div class="s46-faq">
+      <details>
+        <summary>Do we need an analytics specialist?<span aria-hidden="true">+</span></summary>
+        <div><p>No. We can start with the reports people already use and give more experienced team members a deeper question to investigate in GA4 Explorations.</p></div>
+      </details>
+      <details>
+        <summary>What should we bring?<span aria-hidden="true">+</span></summary>
+        <div><p>Bring laptops, access to the agreed reports and a question from a recent meeting. We can use aggregated sales figures or sample data if access is limited. There’s no need to share passwords or customer details.</p></div>
+      </details>
+      <details>
+        <summary>What if our tracking needs work?<span aria-hidden="true">+</span></summary>
+        <div><p>We’ll flag limitations as we go and agree which numbers you can use. A <a href="{{ "ga4-gtm-audit/" | relURL }}">full tracking audit</a>, implementation work and AI integrations are quoted separately.</p></div>
+      </details>
+      <details id="education" open>
+        <summary>Do you teach students and educators?<span aria-hidden="true">+</span></summary>
+        <div><p>Yes. I offer guest lectures and hands-on workshops for universities, polytechnics and other education providers. Students can check an AI-generated campaign summary and defend a recommendation to a client. I also work with teaching teams.</p></div>
+      </details>
     </div>
   </section>
-  <section class="s46-shell folio-spread">
-    <h2>How it works.</h2>
-    <ol class="folio-method">
-      <li><strong>Understand your business</strong><p>We talk about who’s coming, their experience and what they’d like to do independently afterwards.</p></li>
-      <li><strong>Review your setup</strong><p>You show me how you use GA4, the reports you rely on and the questions that keep coming up.</p></li>
-      <li><strong>Design the training</strong><p>I prepare exercises around your own data. We agree on the topics and how much time to spend on each.</p></li>
-      <li><strong>Work through it together</strong><p>I come to you. We work through the exercises in your account, with time to explore questions as they arise.</p></li>
-    </ol>
-  </section>
-  <section id="education" class="s46-shell folio-spread folio-ruled">
-    <h2>For universities and education providers.</h2>
-    <div><p>I’m available for guest lectures and practical workshops for marketing students at universities, polytechnics and other education providers.</p>
-      <p>Students can work through a campaign brief, check an AI-generated campaign summary against the figures and defend their recommendation to a client. I also run sessions for teaching teams who want to build their own GA4 skills or bring current industry examples into the classroom.</p>
+  <section class="s46-shell folio-close" aria-labelledby="training-contact">
+    <div>
+      <h2 id="training-contact">Tell me about your team</h2>
+      <p>How many people are coming, where are you based and what would you like them to do independently? I’ll suggest an outline and quote for your group.</p>
+      <p class="folio-footnote">Or email <a href="mailto:warrick@studio46.co.nz?subject=GA4%20team%20training">warrick@studio46.co.nz</a>.</p>
     </div>
-  </section>
-  <section class="s46-shell folio-close">
-    <div><h2>Let’s talk about your team.</h2>
-      <p>Tell me who’s involved, where you’re based and what you’d like people to be able to do after the training. I’ll recommend an approach and provide a tailored quote.</p>
-      <p id="training-bookings" hidden><strong>Planning your team’s professional development for 2027?</strong> I’m taking enquiries for in-house Google Analytics training in the new year.</p>
-      <script>
-        if (Date.now() < Date.parse("2027-01-01T00:00:00+13:00")) {
-          document.getElementById("training-bookings").hidden = false;
-        }
-      </script>
-    </div>
-    <a class="s46-button" href="{{ "contact/" | relURL }}">Discuss your training requirements</a>
+    <a class="s46-button" href="{{ $enquire }}">Ask for an outline and quote</a>
   </section>
 </div>
+{{ $training := dict
+  "@context" "https://schema.org"
+  "@type" "Service"
+  "@id" (printf "%s#service" .Permalink)
+  "url" .Permalink
+  "name" .Title
+  "description" .Params.meta_description
+  "serviceType" "Google Analytics 4 and marketing data literacy training"
+  "provider" (dict "@id" (printf "%s#business" site.BaseURL))
+  "areaServed" (dict "@type" "Country" "name" "New Zealand")
+  "audience" (dict "@type" "Audience" "audienceType" "Marketing and reporting teams")
+}}
+<script type="application/ld+json">{{ $training | jsonify | safeJS }}</script>
 {{ end }}

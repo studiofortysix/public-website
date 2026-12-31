@@ -1,10 +1,11 @@
 ---
 title: "What needs to be clearer?"
-seo_title: "Discuss Your Measurement Project"
-meta_description: "Talk to Warrick Hunter about analytics, conversion tracking, reporting or measurement strategy. Contact Studio 46 in Auckland, New Zealand."
+seo_title: "Discuss GA4 Training or a Measurement Project"
+meta_description: "Talk to Warrick Hunter about GA4 training, conversion tracking, analytics or reporting. Contact Studio 46 in Auckland, New Zealand."
 og_image: "/images/og-image-v2.png"
 url: "/contact/"
 draft: false
+lastmod: "2027-01-01"
 outputs: ["HTML"]
 ---
 
@@ -12,11 +13,11 @@ Tell me about the decision, the reporting problem or the journey you need to mea
 
 <!--more-->
 
-## A useful first brief.
+## What happens next?
 
-You do not need to diagnose the technical problem before getting in touch. A short explanation of what looks wrong, what you need to understand and which systems are involved is a useful starting point.
+I’ll read your enquiry and get in touch to talk through the best next step. If you’re reporting a problem, just describe what you’ve noticed and which systems are involved.
 
-I’ll review the information and work with you to establish the scope, access and next step. Any project fee and deliverables are agreed before work begins.
+For [GA4 training](/google-analytics-training/), I’ll suggest a format and topics based on your team’s experience and goals. We’ll agree on the scope and fee before work begins.
 
 ## Contact Warrick directly
 

@@ -6,14 +6,15 @@
       <h1>{{ .Params.banner.title }}</h1>
       <p class="folio-lead">{{ .Params.banner.content }}</p>
       <div class="folio-actions"><a class="s46-button" href="{{ .Params.banner.button.link | relURL }}">{{ .Params.banner.button.label }}</a><a href="{{ "services/" | relURL }}">Explore services</a></div>
-      <p class="folio-footnote">For organisations and agency teams who need a clearer answer.</p>
+      <p class="folio-actions"><a href="{{ "google-analytics-training/" | relURL }}">In-house GA4 training for marketing teams</a></p>
     </div>
     {{ partial "folio-photo.html" (dict "src" .Params.banner.image "alt" .Params.banner.image_alt "caption" "Warrick Hunter, Auckland.") }}
   </header>
-  <nav class="s46-shell folio-shortcuts" aria-label="Jump to a measurement question">
+  <nav class="s46-shell folio-shortcuts" aria-label="Common measurement questions">
     {{ range .Params.features }}
       <a href="#{{ .title | anchorize }}">{{ .title }} <span aria-hidden="true">↓</span></a>
     {{ end }}
+    <a href="{{ "google-analytics-training/" | relURL }}">Can we learn GA4 as a team? <span aria-hidden="true">↗</span></a>
   </nav>
   <section class="folio-band">
     <div class="s46-shell folio-feature">
@@ -81,7 +82,7 @@
     <div class="folio-founder">
       <h3>Work directly with Warrick.</h3>
       <p>I bring a background in technical fault-finding and more than 15 years in digital marketing. You speak to the person doing the work, from the first brief through to the handover.</p>
-      <p>Based in Auckland. Working with teams across NZ.</p><a href="{{ "about/" | relURL }}">About Warrick</a>
+      <p>Want to see how I teach? Try this <a href="{{ "resources/ga4-campaign-worksheet/" | relURL }}">ten-minute campaign exercise</a> with your team.</p><a href="{{ "about/" | relURL }}">About Warrick</a>
     </div>
   </section>
   <section class="s46-shell folio-close"><div><h2>Start with the question you need answered.</h2><p>Tell me what you are trying to understand, what is not working and which systems are involved.</p></div><a class="s46-button" href="{{ "contact/" | relURL }}">Discuss your project</a></section>

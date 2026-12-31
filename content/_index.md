@@ -1,10 +1,11 @@
 ---
 seo_title: "Independent Marketing Measurement NZ | Studio 46"
-meta_description: "Independent analytics, measurement strategy, GA4, GTM and reporting support for NZ organisations and agencies. Work directly with Warrick Hunter."
+meta_description: "Work with Warrick Hunter on GA4 and GTM audits, reporting, measurement strategy and in-house Google Analytics training for NZ marketing teams."
 og_image: "/images/og-image-v2.png"
+lastmod: "2027-01-01"
 banner:
   title: "Make better decisions with data you can trust."
-  content: "Connect marketing activity to enquiries, customers and the decisions that matter. Work directly with Warrick Hunter on analytics, tracking and reporting that makes sense."
+  content: "Find out which marketing brings in enquiries and paying customers. Work directly with Warrick Hunter on tracking, reporting and practical GA4 training for your team."
   image: "images/warrick-hunter-portrait.jpg"
   image_alt: "Portrait of Warrick Hunter, Studio 46."
   button:

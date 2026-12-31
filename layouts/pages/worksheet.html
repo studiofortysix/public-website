@@ -1,0 +1,155 @@
+{{ define "main" }}
+<style>
+  .s46-worksheet input {
+    width: 100%;
+    max-width: 6rem;
+    padding: .4rem;
+    border: 1px solid var(--s46-muted);
+    border-radius: .25rem;
+    background: var(--s46-surface);
+    color: var(--s46-ink);
+    font-size: 1rem;
+    text-align: right;
+  }
+  .s46-worksheet input:focus-visible { outline: 2px solid var(--s46-red); outline-offset: 2px; }
+  .s46-worksheet table { table-layout: fixed; }
+  .s46-worksheet th:first-child { width: 48%; }
+  .s46-worksheet tbody th { font-weight: 500; }
+  .s46-worksheet .folio-sample { padding: 0; display: block; margin-bottom: 1.25rem; }
+  .s46-worksheet .s46-button[hidden] { display: none; }
+  .s46-worksheet .folio-spread + .folio-spread { padding-top: 0; }
+  @media print {
+    @page { margin: 16mm; }
+    body { background: white; }
+    .s46-header, .s46-footer, .s46-worksheet .folio-actions,
+    .s46-worksheet .folio-breadcrumb { display: none; }
+    .s46-worksheet {
+      --s46-ink: #111;
+      --s46-muted: #333;
+      --s46-line: #aaa;
+      --s46-soft: white;
+      --s46-red: #111;
+      color: #111;
+      font: 10.5pt/1.35 Arial, sans-serif;
+    }
+    .s46-worksheet .s46-shell, .s46-worksheet .folio-cover { width: 100%; display: block; padding: 0; }
+    .s46-worksheet .s46-shell.folio-close { display: none; }
+    .s46-worksheet::after { content: "Studio 46   /   studio46.co.nz/google-analytics-training/"; display: block; margin-top: 14pt; padding-top: 6pt; border-top: 1px solid #999; font-size: 9pt; }
+    .s46-worksheet :is(.folio-cover, .folio-spread) { margin-bottom: 14pt; }
+    .s46-worksheet .folio-service-note { max-width: none; border: 0; padding: 0; }
+    .s46-worksheet h1 { font-size: 26pt; }
+    .s46-worksheet h2 { margin: 13pt 0 6pt; font-size: 19pt; }
+    .s46-worksheet p, .s46-worksheet .folio-cover .folio-lead,
+    .s46-worksheet .folio-cover > div > p, .s46-worksheet .folio-footnote {
+      max-width: none;
+      margin: 6pt 0;
+      font: inherit;
+    }
+    .s46-worksheet .folio-sample table { font-size: 10.5pt; }
+    .s46-worksheet .folio-sample :is(th, td) { padding: 5pt; }
+    .s46-worksheet input { background: white; border-radius: 0; border: 0; border-bottom: 1px solid #777; }
+    .s46-worksheet .decision-space { height: 24mm; margin-top: 6pt; border: 1px solid #aaa; }
+    .s46-worksheet #answer { break-before: page; }
+  }
+</style>
+<article class="s46-folio s46-worksheet">
+  <div class="s46-shell">
+    <nav class="folio-breadcrumb" aria-label="Breadcrumb"><a href="{{ "google-analytics-training/" | relURL }}">GA4 training</a> / Campaign worksheet</nav>
+    <header class="folio-cover folio-service-cover">
+      <div>
+        <p class="folio-caption">Studio 46 · GA4 worksheet · 10 minutes</p>
+        <h1>{{ .Title }}</h1>
+        <p class="folio-lead">You have $1,000 of extra ad spend to allocate. Your goal is to win new paying customers. Which campaign would you back?</p>
+        <div class="folio-actions">
+          <button type="button" class="s46-button" id="print-worksheet" hidden>Print worksheet and answers</button>
+          <a href="#answer">See the worked answer</a>
+        </div>
+      </div>
+      <div class="folio-service-note">
+        <h2>Start with enquiries</h2>
+        <p>You spend $5,000 on each campaign. Campaign A brings in 100 enquiries. Campaign B brings in 50.</p>
+        <p>Work out what you paid for each enquiry. Before you look at the sales figures, what would you ask the sales team?</p>
+        <p class="folio-footnote">By Warrick Hunter · Illustrative figures in NZ dollars</p>
+      </div>
+    </header>
+  </div>
+
+  <section class="folio-paper" aria-labelledby="sales-heading">
+    <div class="s46-shell folio-spread">
+      <div>
+        <h2 id="sales-heading">Add the sales figures</h2>
+        <p>Your sales team confirms that five people from A and ten from B became paying customers within 30 days of enquiring. Each person is counted once.</p>
+        <p>For each campaign, divide spend by enquiries. Then divide the original spend by new customers. For the sales rate, divide customers by enquiries and multiply by 100.</p>
+        <p class="folio-footnote">Fill in the blanks here or on paper. You can print just the first page for your team.</p>
+      </div>
+      <div>
+        <figure class="s46-work-sample folio-sample">
+          <table aria-label="Campaign figures and your calculations">
+            <thead><tr><th scope="col">Measure</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ad spend</th><td>$5,000</td><td>$5,000</td></tr>
+              <tr><th scope="row">Enquiries</th><td>100</td><td>50</td></tr>
+              <tr><th scope="row">New customers</th><td>5</td><td>10</td></tr>
+              {{ range $metric := slice "Cost per enquiry ($)" "Ad spend per customer ($)" "Enquiries that became sales (%)" }}
+                <tr>
+                  <th scope="row">{{ $metric }}</th>
+                  {{ range $campaign := slice "A" "B" }}
+                    <td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Campaign {{ $campaign }}, {{ $metric }}"></td>
+                  {{ end }}
+                </tr>
+              {{ end }}
+            </tbody>
+          </table>
+        </figure>
+        <p><strong>Make your call.</strong> Give your manager one reason for your choice and one thing you would check before spending more.</p>
+        <div class="decision-space" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="answer" class="s46-shell folio-spread" aria-labelledby="answer-heading">
+    <div>
+      <p class="folio-caption">Studio 46 · Worked answer</p>
+      <h2 id="answer-heading">B won twice as many customers</h2>
+      <p>A had the cheaper enquiries. But only one in 20 bought, compared with one in five for B. That difference more than covered B’s higher cost per enquiry.</p>
+    </div>
+    <div>
+      <figure class="s46-work-sample folio-sample">
+        <table aria-label="Worked campaign results">
+          <thead><tr><th scope="col">Measure</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cost per enquiry</th><td>$50</td><td>$100</td></tr>
+            <tr><th scope="row">Ad spend per customer</th><td>$1,000</td><td>$500</td></tr>
+            <tr><th scope="row">Enquiries that became sales</th><td>5%</td><td>20%</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>I’d test extra spend on B if customers in both groups generate similar gross profit. With only 15 sales, I’d check the next group before committing more.</p>
+      <p><strong>Would you change your mind if A’s customers generated three times as much gross profit each?</strong> With half as many customers, A would deliver 50% more total gross profit for the same ad spend.</p>
+    </div>
+  </section>
+
+  <section class="s46-shell folio-spread" aria-labelledby="ga4-heading">
+    <div>
+      <h2 id="ga4-heading">Try it in your own GA4 account</h2>
+      <p>Bring your Google Analytics 4 report, ad spend and sales records to the same meeting.</p>
+      <a href="https://support.google.com/analytics/answer/12923437?hl=en">Google’s guide to the Traffic acquisition report</a>
+    </div>
+    <ol class="folio-method">
+      <li><strong>Choose a fair comparison.</strong><p>Pick a completed period that gives every enquiry enough time to become a sale. For a 30-day sales window, end the period at least 30 days ago.</p></li>
+      <li><strong>Find the campaigns.</strong><p>In Reports, open Acquisition → Traffic acquisition. Set the date range and select <strong>Session campaign</strong> above the first column. If the report is missing, ask your GA4 editor to add it.</p></li>
+      <li><strong>Check what GA4 counts.</strong><p>Under Event count, select your enquiry event, such as <strong>generate_lead</strong>. Does it fire once when you receive an enquiry? Compare the count with accepted enquiries and investigate duplicate or missing events.</p></li>
+      <li><strong>Follow those enquiries through to sales.</strong><p>Use a consistent campaign rule across your reports. Count new paying customers from that group of enquiries in your sales records. Keep unmatched records separate. Use actual spend from the ad platform to repeat the calculations.</p></li>
+    </ol>
+  </section>
+  <section class="s46-shell folio-close" aria-labelledby="training-heading">
+    <div><h2 id="training-heading">Bring a campaign to a workshop</h2><p>I’ll help your team work through the decision with your own reports.</p></div>
+    <a class="s46-button" href="{{ "google-analytics-training/" | relURL }}">Explore in-house GA4 training</a>
+  </section>
+</article>
+<script type="module">
+  const printWorksheet = document.getElementById('print-worksheet');
+  printWorksheet.hidden = false;
+  printWorksheet.addEventListener('click', () => window.print());
+</script>
+{{ end }}

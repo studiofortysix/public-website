@@ -5,6 +5,7 @@ meta_description: "Anonymised examples of independent analytics audits, website 
 og_image: "/images/og-image-v2.png"
 url: "/work/"
 layout: "work"
+lastmod: "2027-01-01"
 draft: false
 ---
 

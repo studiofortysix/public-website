@@ -1,12 +1,13 @@
 {{ define "main" }}
 <div class="s46-folio s46-shell">
   <header class="folio-directory-intro">
-    <p class="folio-caption">Contact Studio 46</p><h1>{{ .Title }}</h1>
-    <div class="folio-lead">{{ .Summary }}</div>
+    <p class="folio-caption">Contact Studio 46</p>
+    <h1 data-training-copy="Plan a GA4 workshop for your team">{{ .Title }}</h1>
+    <div class="folio-lead" data-training-copy="Tell me where you’re based, how many people would take part and how familiar they are with Google Analytics.">{{ .Summary }}</div>
   </header>
   <div class="folio-contact">
     <section aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">Tell me a little about your project.</h2>
+      <h2 id="contact-form-title" data-training-copy="Ask for an outline and quote">Tell me a little about your project.</h2>
       {{ partial "enquiry-form.html" . }}
     </section>
     <div class="folio-prose">{{ .ContentWithoutSummary }}</div>

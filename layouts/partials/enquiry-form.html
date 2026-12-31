@@ -11,7 +11,10 @@
     <div class="s46-form-field"><label for="enquiry-lastname">Last name</label><input id="enquiry-lastname" name="lastname" type="text" autocomplete="family-name" maxlength="100"></div>
   </div>
   <div class="s46-form-field"><label for="enquiry-email">Email <span aria-hidden="true">*</span><span class="s46-sr-only"> (required)</span></label><input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="enquiry-email-error"><p id="enquiry-email-error" class="s46-field-error" hidden></p></div>
-  <div class="s46-form-field"><label for="enquiry-message">How can I help?</label><textarea id="enquiry-message" name="enquiry" rows="5" maxlength="4000" placeholder="Tell me what’s happening and what you need to understand."></textarea></div>
+  <div class="s46-form-field">
+    <label for="enquiry-message" data-training-copy="What would you like your team to be able to do?">How can I help?</label>
+    <textarea id="enquiry-message" name="enquiry" rows="5" maxlength="4000" placeholder="Tell me what’s happening and what you need to understand." data-training-placeholder="We’re ten marketers in Auckland, from beginners to regular GA4 users. We want to work out which campaigns bring in paying customers."></textarea>
+  </div>
   <div class="s46-form-trap" aria-hidden="true"><label for="enquiry-website">Leave this field empty</label><input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
   <p class="s46-form-privacy">{{ site.Data.enquiry_form.privacy_notice }} <a href="{{ `privacy-policy/` | relURL }}">Privacy Policy</a>.</p>
   <div data-spam-check class="s46-spam-check"></div>

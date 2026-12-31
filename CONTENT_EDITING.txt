@@ -9,6 +9,15 @@ Service pages
 - data/service_pages.json contains public copy only. Keep research and editorial
   evidence outside the published data files.
 
+GA4 training
+- Main training page: content/pages/google-analytics-training.md and layouts/pages/training.html.
+- Workshop durations are examples. Fees are quoted individually.
+- The free exercise uses layouts/pages/worksheet.html. Check both print pages after editing.
+- The lead-count guide lives in content/pages/google-ads-ga4-lead-counts.md.
+- Use /contact/?topic=training for a workshop enquiry. The form reserves space for
+  the training label in the message and adds enquiry_topic=ga4_training to the
+  existing accepted event only after the server confirms receipt.
+
 Selected work
 - Edit the page title and SEO metadata in content/pages/work.md.
 - Edit the three public examples in data/work_examples.json.

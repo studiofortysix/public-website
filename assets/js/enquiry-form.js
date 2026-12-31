@@ -8,6 +8,19 @@
   const result = form.querySelector("[data-form-result]");
   const email = form.elements.email;
   const emailError = form.querySelector("#enquiry-email-error");
+  const training = new URLSearchParams(location.search).get("topic") === "training";
+  const enquiryPrefix = training ? "GA4 training enquiry\n\n" : "";
+  const sendLabel = training ? "Send training enquiry" : "Send enquiry";
+  if (training) {
+    document.querySelectorAll("[data-training-copy]").forEach((node) => {
+      node.textContent = node.dataset.trainingCopy;
+    });
+    const field = form.elements.enquiry;
+    field.placeholder = field.dataset.trainingPlaceholder;
+    // Leave space for the topic in the existing 4,000-character CRM field.
+    field.maxLength -= enquiryPrefix.length;
+    buttonText.textContent = sendLabel;
+  }
   const review = form.dataset.review === "true";
   const live =
     !review && form.dataset.enabled === "true" && !!form.dataset.sitekey;
@@ -31,7 +44,7 @@
         ? "Enquiry sent"
         : locked
           ? "Please email to confirm"
-          : "Send enquiry";
+          : sendLabel;
     form.setAttribute("aria-busy", String(busy));
   };
   const validate = () => {
@@ -72,7 +85,7 @@
       firstname: form.elements.firstname.value.trim(),
       lastname: form.elements.lastname.value.trim(),
       email: email.value.trim(),
-      enquiry: form.elements.enquiry.value.trim(),
+      enquiry: (enquiryPrefix + form.elements.enquiry.value.trim()).trimEnd(),
       website: form.elements.website.value,
       turnstileToken: token,
       startedAt,
@@ -106,6 +119,7 @@
             event: "studio46_enquiry_accepted",
             form_id: "studio46_enquiry",
             form_name: "website_enquiry",
+            ...(training ? { enquiry_topic: "ga4_training" } : {}),
           });
         } catch {
           // Analytics availability must not change confirmed delivery.

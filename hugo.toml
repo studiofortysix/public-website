@@ -22,7 +22,7 @@ defaultContentLanguageInSubdir = false
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Studio 46 fixes unreliable GA4 and GTM tracking, builds useful dashboards, and helps NZ marketing teams make confident decisions from accurate data."
+  description = "Studio 46 provides GA4 and GTM audits, dashboards and in-house Google Analytics training for marketing teams in Auckland and across New Zealand."
   defaultOgImage = "images/og-image-v2.png"
   
 ########################## Permalinks ############################
